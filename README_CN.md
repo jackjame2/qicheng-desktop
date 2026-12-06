@@ -11,17 +11,20 @@
 [![English](https://img.shields.io/badge/English-getqicheng.com%2Fen.html-1f2937?style=flat-square)](https://getqicheng.com/en.html)
 [![版本发布](https://img.shields.io/badge/Release-v0.4.28-2563eb?style=flat-square)](https://github.com/jackjame2/qicheng-desktop/releases/tag/v0.4.28)
 [![MCP 文档](https://img.shields.io/badge/MCP-Streamable%20HTTP-059669?style=flat-square)](docs/mcp-api.md)
-[![开放插件商城](https://img.shields.io/badge/开放插件商城-9%20款官方起步包-d97706?style=flat-square)](#开放插件商城)
+[![统一开放生态](https://img.shields.io/badge/开放生态-open--desktop--skills-d97706?style=flat-square)](https://github.com/jackjame2/open-desktop-skills)
 [![CI 校验](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml/badge.svg)](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml)
 [![文档协议](https://img.shields.io/badge/Docs%20License-MIT%20%2F%20Apache--2.0-6b7280?style=flat-square)](LICENSE-MIT)
 
-[简体中文](README_CN.md) · [English](README.md) · [开放插件商城](#开放插件商城) · [插件开发指南](docs/PLUGIN_DEVELOPMENT.md) · [MCP / API 接入指南](docs/mcp-api.md) · [安全说明](SECURITY.md) · [官方网站](https://getqicheng.com/)
+[简体中文](README_CN.md) · [English](README.md) · [统一开放生态仓库](https://github.com/jackjame2/open-desktop-skills) · [开放技能工作台](https://getqicheng.com/plugins.html) · [可视化制作工坊](https://getqicheng.com/studio.html) · [MCP / API 接入指南](docs/mcp-api.md) · [插件开发规范](docs/PLUGIN_DEVELOPMENT.md) · [安全说明](SECURITY.md)
 
 </div>
 
 ---
 
-> **仓库说明：** 本仓库为 **启程 Qicheng（Qicheng Desktop）** 的官方公开文档、**开放社区插件商城（`qidi-plugin.json` `schema: 1`）**、版本 SHA-256 校验发布页、双向 MCP 接入指南与公开问题反馈区。客户端安装包通过官网 [https://getqicheng.com/](https://getqicheng.com/) 提供公开 SHA-256 校验下载，桌面核心引擎闭源并在物理隔离的私有仓库独立维护。
+> **仓库边界说明（三库物理隔离、零重复）：**
+> - **本仓库（`jackjame2/qicheng-desktop`）：** **启程 Qicheng Desktop** 官方产品展示页、`v0.4.28` 官方 SHA-256 发布校验、Streamable HTTP MCP 技术参考、安全政策与公开问题反馈区。
+> - **统一开放生态仓库（[`jackjame2/open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills)）：** 全部 13 款开源扩展（8 个双格式业务技能、2 个 stdio MCP 连接器、2 套外观主题、1 款零外链 SVG 伙伴）的唯一托管仓库，直接驱动 **[开放技能与实战工作台](https://getqicheng.com/plugins.html)** 与 **[可视化插件制作工坊 Studio](https://getqicheng.com/studio.html)**。
+> - **私有桌面核心引擎：** 纯 Rust 客户端与服务端源码在严格物理隔离的私有仓库独立维护。
 
 ---
 
@@ -34,9 +37,23 @@
 | **日常零代码 AI 自动办公** | 整理桌面文件、汇总长网页、写表格、写代码并在本机浏览器跑起来；右下角悬浮伙伴支持全自动、确认后执行与常驻语音 | [AI 自动办公](https://getqicheng.com/ai-automation.html) |
 | **手机扫码免装 App 远程控机** | 电脑生成 60 秒一次性配对码与 6 位防窥码，微信或浏览器扫码打开端到端加密（E2EE）实时 `1280×800` 画面监工、派活、一键红键急停，休眠唤醒自动重连 | [手机远程控机](https://getqicheng.com/remote-control.html) |
 | **中小企业零硬件轻量替代 RPA** | 直接装在公司现有电脑，零额外硬件、零外挂破解；支持只读客户盘点（零发送、零加好友、零改备注）、结合本地表格与 `客户登记表.csv` 做可控短批处理 | [企业轻量办公自动化](https://getqicheng.com/enterprise-rpa.html) |
-| **开发者 Computer Use & 双向 MCP** | 1 行命令赋能 Claude Code / Grok / Cursor 操控真实多屏独立 DPI 桌面，并内置 4 个零 Node.js 本地连接器与 18 项原生插件 | [Computer Use 与 MCP](https://getqicheng.com/computer-use.html) |
+| **开发者 Computer Use & 双向 MCP** | 1 行命令赋能 Claude Code / Grok / Cursor 操控真实多屏独立 DPI 桌面，并内置 4 个零 Node.js 本地连接器与开放 `schema: 1` 插件生态 | [Computer Use 与 MCP](https://getqicheng.com/computer-use.html) |
 
 - **免费下载体验**：直接从官网 [https://getqicheng.com/](https://getqicheng.com/) 下载安装，无需在网页提前付费，新设备登录后即赠免费体验额度，无强制月费、不自动扣费。
+
+---
+
+## 统一开放生态与两大在线互动工作台
+
+全部业务技能包、配色主题、悬浮伙伴与外部 MCP 连接器均已统一收录至 **[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)**（MIT 开源、零重复），并配备两大免登录在线工作台：
+
+| 生态入口 | 直达地址 | 核心能力 |
+| :--- | :--- | :--- |
+| **统一开放生态仓库** | **[github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** | 唯一源码仓库，包含 13 款零改名可安装扩展（`skills/`、`connectors/`、`themes/`、`companions/`）、统一 `registry/catalog.json` 与自动 CI 门禁。 |
+| **开放技能与实战工作台** | **[https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)** | 浏览器内直接运行 8 大真实业务工具（财务三情景测算、违规词体检、14 天短视频排期等），浏览 8 个 `qidi_*` MCP 工具与 4 个内置 Rust 连接器，并一键导出 `.zip`。 |
+| **可视化插件制作工坊 Studio** | **[https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)** | 零代码可视化制作 **主题（18 色白名单）**、**悬浮伙伴（9 状态沙箱实测）**、**MCP 连接器（明文密钥拦截）** 与 **双格式技能**，实时校验并一键导出即装 `.zip` 包。 |
+
+详细协议架构、安全沙箱机制与 PR 提交流程请查阅 [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md)。
 
 ---
 
@@ -52,8 +69,7 @@
 ### 2. Claude Code CLI（1 行命令）
 
 ```bash
-claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/mcp \
-  --header "Authorization: Bearer $QIDI_API_KEY"
+claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/mcp   --header "Authorization: Bearer $QIDI_API_KEY"
 ```
 
 ### 3. Grok（xAI Responses API `tools` JSON）
@@ -88,42 +104,10 @@ claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/
 
 ### 4 个零 Node.js 纯 Rust 内置连接器
 
-- `builtin:filesystem`：本地文件读写、目录列表与结构化文件处理
-- `builtin:clipboard`：Windows / macOS 原生剪贴板读写
-- `builtin:system`：系统信息、安全命令、多显示器枚举与采集屏幕动态切换
-- `builtin:market`：18 项原生插件市场与自定义 MCP 服务器（Playwright、Chrome DevTools、GitHub、Memory 等）扩展
-
----
-
-## 开放插件商城
-
-启程 Qicheng 采用类似 **Obsidian / Raycast 的开放本机插件体系**（`qidi-plugin.json`，`schema: 1`），支持右键快捷任务菜单（`menu`）、声明式配色主题（`theme`）、零外链隔离桌面伙伴（`companion`）与外部 MCP 连接器（`connector`），全部插件透明可审计、保存在本机、无需上传云端。
-
-- **社区静态索引（机器可读）：** [`registry/plugins.json`](registry/plugins.json)
-- **中英文插件开发与上架指南：** [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md)
-- **自动校验与源码防泄漏防火墙：** [`tools/validate_plugins.py`](tools/validate_plugins.py)（GitHub Actions 每次推送与 PR 自动执行）
-
-### 官方起步插件目录（9 款开箱即装）
-
-| 插件名称 | 插件编号与目录 | 类型 | 简介 |
-| :--- | :--- | :--- | :--- |
-| **日常办公效率套件** | [`com.qicheng.office-starter`](plugins/com.qicheng.office-starter/) | `menu` | 5 项零代码办公快捷任务：整理桌面文件、长网页提炼摘要、剪贴板文字润色、整理会议纪要、先预览后确认批量重命名 |
-| **微信只读客户盘点** | [`com.qicheng.wechat-readonly-audit`](plugins/com.qicheng.wechat-readonly-audit/) | `menu` | 3 项严格只读客户盘点任务：全程只读、零发送、零加好友、零改备注、未读会话绝不编造内容 |
-| **创作者多平台运营助手** | [`com.qicheng.creator-ops`](plugins/com.qicheng.creator-ops/) | `menu` | 4 项创作者快捷任务：抖音创作者中心写图文、闲鱼服务文案与主图整理、双周运营执行日历、短视频分镜脚本 |
-| **开发者构建与联调套件** | [`com.qicheng.dev-builder`](plugins/com.qicheng.dev-builder/) | `menu` | 4 项工程师快捷任务：写互动网页并浏览器打开验证、Python 建模输出 Excel 表、检查本地项目目录结构、MCP 联调清单 |
-| **暖黑曜香槟金主题** | [`com.qicheng.theme-obsidian-gold`](plugins/com.qicheng.theme-obsidian-gold/) | `theme` | 基于 Claude 排版的暖黑曜石深色 + 香槟金强调色配色，严格遵循 18 个白名单 CSS 颜色变量 |
-| **暖象牙纸墨日间主题** | [`com.qicheng.theme-ivory-paper`](plugins/com.qicheng.theme-ivory-paper/) | `theme` | 面向白天长时间阅读与写作的暖象牙纸张低刺眼配色，温润棕铜与炭墨高对比排版 |
-| **黑曜星芒极简伙伴** | [`com.qicheng.companion-minimal-star`](plugins/com.qicheng.companion-minimal-star/) | `companion` | 100% 本地自包含、零外部 CDN 的黑曜石四角星芒 SVG 桌面伙伴，平滑响应全部运行状态 |
-| **Playwright 浏览器连接器** | [`com.qicheng.connector-playwright`](plugins/com.qicheng.connector-playwright/) | `connector` | 通过本机 `stdio` 接入 `@playwright/mcp@latest`，赋予启程结构化 DOM 浏览与页面验证能力 |
-| **GitHub MCP 连接器** | [`com.qicheng.connector-github`](plugins/com.qicheng.connector-github/) | `connector` | 通过本机 `stdio` 接入 `@modelcontextprotocol/server-github`，仅声明 `GITHUB_PERSONAL_ACCESS_TOKEN` 槽位，绝不内置密钥 |
-
-### 3 步本地安装插件
-
-1. 下载或克隆本仓库，找到 `plugins/<插件编号>/` 文件夹。
-2. 打开启程桌面客户端 → **设置 → 插件 → 安装**。
-3. 选中该插件文件夹即可校验并复制到本机插件目录（Windows：`%LOCALAPPDATA%\Qidi2\plugins\<插件编号>\`；macOS：`~/Library/Application Support/Qidi2/plugins/<插件编号>\`）。
-
-欢迎开发者与创作者提交自己的右键任务包、配色主题、桌面伙伴或 MCP 连接器！请查阅 [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md) 或发起 [插件上架申请](https://github.com/jackjame2/qicheng-desktop/issues/new?template=submit_plugin.yml)。
+- `builtin:filesystem`：本地 UTF-8 文件读写、编辑、目录列表与结构化检索（2 MiB 上限）
+- `builtin:clipboard`：Windows / macOS 原生剪贴板读写（2 MiB 上限）
+- `builtin:system`：系统信息、安全命令执行（直接调用无隐式 Shell 拼接）、多显示器枚举与采集屏幕动态切换
+- `builtin:market`：只读精选插件目录检索与推荐，配合 [`open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills) 中的外部 MCP 连接器无缝扩展
 
 ---
 
@@ -152,8 +136,8 @@ claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/
       <p align="center"><strong>纯 Rust 原生桌面端</strong> — 自然语言下达任务，随时切换全自动、确认后执行与常驻语音。</p>
     </td>
     <td width="50%">
-      <img src="assets/shot-plugin-market.webp" alt="启程 18 项插件市场与双向 MCP" width="100%" />
-      <p align="center"><strong>18 项插件市场与双向 MCP</strong> — 4 个零 Node.js 内置连接器 + 1 行开放外部 MCP。</p>
+      <img src="assets/shot-plugin-market.webp" alt="启程插件市场与双向 MCP" width="100%" />
+      <p align="center"><strong>插件市场与双向 MCP</strong> — 4 个零 Node.js 内置连接器 + 1 行开放外部 MCP。</p>
     </td>
   </tr>
   <tr>
@@ -218,14 +202,17 @@ shasum -a 256 QidiUnified-0.4.28-macos-universal2-candidate.dmg
 
 ---
 
-## 官方入口与反馈
+## 官方入口与生态导航
 
 - **官网首页：** https://getqicheng.com/
 - **英文介绍页：** https://getqicheng.com/en.html
+- **开放技能与实战工作台：** https://getqicheng.com/plugins.html
+- **可视化插件制作工坊 Studio：** https://getqicheng.com/studio.html
+- **统一开放生态仓库（技能 / 连接器 / 主题 / 伙伴）：** https://github.com/jackjame2/open-desktop-skills
 - **AI 自动办公：** https://getqicheng.com/ai-automation.html
 - **手机扫码远程控机：** https://getqicheng.com/remote-control.html
 - **企业轻量办公自动化：** https://getqicheng.com/enterprise-rpa.html
 - **开发者 Computer Use & MCP 专题：** https://getqicheng.com/computer-use.html
-- **问题反馈与需求建议：** [GitHub Issues](https://github.com/jackjame2/qicheng-desktop/issues)
+- **客户端问题反馈与需求建议：** [GitHub Issues](https://github.com/jackjame2/qicheng-desktop/issues)
 - **安全漏洞私密上报：** [GitHub Security Advisories](https://github.com/jackjame2/qicheng-desktop/security/advisories/new)
 - **文档协议：** 双协议开源 [MIT](LICENSE-MIT) / [Apache-2.0](LICENSE-APACHE)

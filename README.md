@@ -11,17 +11,20 @@
 [![官网 (中文)](https://img.shields.io/badge/官网-getqicheng.com-1f2937?style=flat-square)](https://getqicheng.com/)
 [![Release](https://img.shields.io/badge/Release-v0.4.28-2563eb?style=flat-square)](https://github.com/jackjame2/qicheng-desktop/releases/tag/v0.4.28)
 [![MCP Endpoint](https://img.shields.io/badge/MCP-Streamable%20HTTP-059669?style=flat-square)](docs/mcp-api.md)
-[![Plugin Marketplace](https://img.shields.io/badge/Plugins-9%20Starter%20Packs-d97706?style=flat-square)](#open-plugin-marketplace)
-[![Validate Plugins](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml/badge.svg)](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml)
+[![Open Ecosystem](https://img.shields.io/badge/Open%20Ecosystem-open--desktop--skills-d97706?style=flat-square)](https://github.com/jackjame2/open-desktop-skills)
+[![Showcase CI](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml/badge.svg)](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml)
 [![License](https://img.shields.io/badge/Docs%20License-MIT%20%2F%20Apache--2.0-6b7280?style=flat-square)](LICENSE-MIT)
 
-[English](README.md) · [简体中文](README_CN.md) · [Open Plugin Marketplace](#open-plugin-marketplace) · [Plugin SDK](docs/PLUGIN_DEVELOPMENT.md) · [MCP & API Guide](docs/mcp-api.md) · [Security Policy](SECURITY.md) · [Official Website](https://getqicheng.com/en.html)
+[English](README.md) · [简体中文](README_CN.md) · [Open Ecosystem Repo](https://github.com/jackjame2/open-desktop-skills) · [Skills Workbench](https://getqicheng.com/plugins.html) · [Visual Plugin Studio](https://getqicheng.com/studio.html) · [MCP & API Guide](docs/mcp-api.md) · [Plugin SDK](docs/PLUGIN_DEVELOPMENT.md) · [Security Policy](SECURITY.md)
 
 </div>
 
 ---
 
-> **Repository Scope:** This is the official public documentation, **Open Community Plugin Marketplace (`schema: 1`)**, release verification portal (SHA-256 manifests), MCP integration hub, and public issue tracker for **Qicheng Desktop** (`https://getqicheng.com/`). The Qicheng desktop binary installers are distributed via our official website with verifiable SHA-256 checksums; the proprietary desktop engine source code is maintained privately in a strictly isolated repository.
+> **Repository Scope (Clean 3-Repo Isolation):**
+> - **This repo (`jackjame2/qicheng-desktop`):** Official **Qicheng Desktop** product showcase, verifiable `v0.4.28` SHA-256 release manifests, Streamable HTTP MCP reference, security policy, and public issue tracker.
+> - **Unified Open Ecosystem (`[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)`):** Single zero-duplication repository for ALL 13 installable extensions (8 dual-format `SKILL.md` + `qidi-plugin.json` skills, 2 stdio MCP connectors, 2 themes, 1 SVG companion) powering the **[Interactive Skills Workbench](https://getqicheng.com/plugins.html)** and **[Visual Plugin Studio](https://getqicheng.com/studio.html)**.
+> - **Private Core Engine:** The proprietary Pure-Rust desktop engine source code is maintained privately in a physically isolated repository.
 
 ---
 
@@ -33,10 +36,24 @@ Most Computer Use prototypes run inside disposable Linux Docker containers, heav
 
 - **OS-Native Capture & Input**: Windows Graphics Capture (`WGC`) + Win32 on Windows 10/11 x64; `ScreenCaptureKit` + `CoreGraphics` on macOS 13+ Universal2 (Apple Silicon & Intel).
 - **Multi-Monitor & Mixed-DPI Precision**: Handles negative virtual coordinates (e.g., secondary monitor to the left of primary), per-display DPI scaling (e.g., 150% + 100%), `NativeImageV1` 1:1 lossless visual capture, and `96×96` pixel pre-click verification.
-- **Bi-Directional Streamable HTTP MCP**: Exposes **8 real `qidi_*` tools** at `https://app.getqicheng.com/mcp` for Claude Code, Grok (xAI), Cursor, and OpenAI/REST clients — while giving the desktop agent **4 zero-Node.js pure-Rust built-in connectors** plus an 18-item visual plugin market.
+- **Bi-Directional Streamable HTTP MCP**: Exposes **8 real `qidi_*` tools** at `https://app.getqicheng.com/mcp` for Claude Code, Grok (xAI), Cursor, and OpenAI/REST clients — while giving the desktop agent **4 zero-Node.js pure-Rust built-in connectors** plus an open `schema: 1` plugin system.
 - **60-Second QR E2EE Mobile Supervision**: Scan an ephemeral 60-second QR code (with 6-digit anti-shoulder-surfing PIN) in WeChat or any mobile browser to open an end-to-end encrypted PWA with live `1280×800` desktop viewing, task dispatch, and a red emergency stop button — zero mobile app installation.
 - **Hardware Offline E-Stop**: Local kill switch always overrides cloud and MCP commands.
 - **Free to Start**: Free download directly from [getqicheng.com](https://getqicheng.com/en.html), free starter quota on new devices, zero upfront web payment, and zero forced monthly subscription.
+
+---
+
+## Open Ecosystem & Two Live Interactive Workbenches
+
+All community skills, themes, companions, and external MCP connectors live exclusively in our unified open ecosystem repository **[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** (MIT-licensed, zero duplication) and connect directly to two live browser workbenches:
+
+| Ecosystem Surface | Direct Link | Highlights |
+| :--- | :--- | :--- |
+| **Unified Open Ecosystem Repo** | **[github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** | Single source of truth for all 13 installable extensions (`skills/`, `connectors/`, `themes/`, `companions/`), unified `registry/catalog.json`, and automated CI validation. |
+| **Interactive Skills & Capabilities Workbench** | **[https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)** | Run live in-browser task calculators, compliance checkers, and template generators across all 8 dual-format skills, explore all 8 `qidi_*` MCP tools & 4 built-in Rust connectors, and export 1-click `.zip` bundles. |
+| **Visual Plugin & Skill Studio** | **[https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)** | Visually design **Themes** (18 allowlisted CSS vars), test **Companions** across all 9 WebView states, build **MCP Connectors** (with plaintext secret guardrail), author **Dual-Format Skills**, validate live, and export ready-to-install `.zip` folders. |
+
+See [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md) for the complete Qicheng Desktop `schema: 1` plugin architecture, sandbox guarantees, and submission links.
 
 ---
 
@@ -57,8 +74,7 @@ External interfaces are **disabled by default** for minimal attack surface.
 ### 2. Connect Claude Code CLI (1 Line)
 
 ```bash
-claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/mcp \
-  --header "Authorization: Bearer $QIDI_API_KEY"
+claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/mcp   --header "Authorization: Bearer $QIDI_API_KEY"
 ```
 
 ### 3. Connect Grok (xAI Responses API `tools` JSON)
@@ -106,42 +122,10 @@ Actions that can execute natively never fall back to slow pixel clicking:
 
 | Built-In Connector | Capabilities |
 | :--- | :--- |
-| `builtin:filesystem` | Fast local file read, write, listing, and structured directory operations |
-| `builtin:clipboard` | Native Windows & macOS system clipboard read/write |
-| `builtin:system` | System inspection, safe local commands, multi-monitor enumeration, and capture display switching |
-| `builtin:market` | Discovery and management across the 18-item native plugin market and custom MCP servers (Playwright, Chrome DevTools, GitHub, Memory, etc.) |
-
----
-
-## Open Plugin Marketplace
-
-Qicheng Desktop supports an **Obsidian/Raycast-style local plugin architecture** (`qidi-plugin.json`, `schema: 1`) covering right-click workflow menus (`menu`), allowlisted color palettes (`theme`), sandboxed offline desktop companions (`companion`), and local/HTTPS MCP connectors (`connector`).
-
-- **Machine-Readable Registry Index:** [`registry/plugins.json`](registry/plugins.json)
-- **Plugin SDK & PR Submission Guide (EN + 中文):** [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md)
-- **Automated Schema & Security Validator:** [`tools/validate_plugins.py`](tools/validate_plugins.py) (enforced by GitHub Actions on every push & PR)
-
-### Official Starter Plugins (9 Directly-Installable Packs)
-
-| Plugin | ID & Folder | Kind | Summary |
-| :--- | :--- | :--- | :--- |
-| **Everyday Office Starter Pack** | [`com.qicheng.office-starter`](plugins/com.qicheng.office-starter/) | `menu` | 5 office shortcuts: desktop tidying, webpage summary, clipboard polish, meeting minutes, preview-first batch rename |
-| **WeChat Read-Only Customer Audit** | [`com.qicheng.wechat-readonly-audit`](plugins/com.qicheng.wechat-readonly-audit/) | `menu` | 3 strictly read-only customer audit & follow-up templates (zero send, zero add-friend, zero remark edit, zero unread fabrication) |
-| **Creator Cross-Platform Ops Pack** | [`com.qicheng.creator-ops`](plugins/com.qicheng.creator-ops/) | `menu` | 4 creator workflows: Douyin Creator Center posts, Xianyu listing prep, 14-day ops calendar, short-video storyboards |
-| **Developer Builder & MCP Kit** | [`com.qicheng.dev-builder`](plugins/com.qicheng.dev-builder/) | `menu` | 4 dev workflows: interactive webpage + live browser check, Python-to-Excel modeling, repo audit, MCP test checklist |
-| **Warm Obsidian & Champagne Gold** | [`com.qicheng.theme-obsidian-gold`](plugins/com.qicheng.theme-obsidian-gold/) | `theme` | Warm obsidian dark palette with brushed champagne gold accents (18 allowlisted CSS color tokens) |
-| **Warm Ivory Paper (Daytime)** | [`com.qicheng.theme-ivory-paper`](plugins/com.qicheng.theme-ivory-paper/) | `theme` | Clean daytime warm-ivory reading palette with crisp charcoal ink & warm bronze accents |
-| **Obsidian Minimal Star Companion** | [`com.qicheng.companion-minimal-star`](plugins/com.qicheng.companion-minimal-star/) | `companion` | Self-contained zero-CDN obsidian & champagne 4-point star SVG companion responding smoothly to all Qicheng states |
-| **Playwright Browser MCP Connector** | [`com.qicheng.connector-playwright`](plugins/com.qicheng.connector-playwright/) | `connector` | Local `stdio` connector for `@playwright/mcp@latest` structured DOM browsing & automated web verification |
-| **GitHub MCP Connector** | [`com.qicheng.connector-github`](plugins/com.qicheng.connector-github/) | `connector` | Local `stdio` connector for `@modelcontextprotocol/server-github`; declares `GITHUB_PERSONAL_ACCESS_TOKEN` without embedding secrets |
-
-### Install Any Plugin Locally in 3 Steps
-
-1. Clone or download this repository and locate the plugin folder under `plugins/<plugin-id>/`.
-2. Open **Qicheng Desktop** → **Settings → Plugins → Install** (**设置 → 插件 → 安装**).
-3. Select the plugin folder (`plugins/<plugin-id>/`). Qicheng validates `qidi-plugin.json` and copies it into `%LOCALAPPDATA%\Qidi2\plugins\<plugin-id>\` (Windows) or `~/Library/Application Support/Qidi2/plugins/<plugin-id>/` (macOS).
-
-Want to share your own menu pack, theme, companion, or MCP connector? Follow the 3-step PR workflow in [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md) or open a [Plugin Submission Issue](https://github.com/jackjame2/qicheng-desktop/issues/new?template=submit_plugin.yml).
+| `builtin:filesystem` | Fast local file read, write, edit, search, and structured directory operations (UTF-8, 2 MiB cap) |
+| `builtin:clipboard` | Native Windows & macOS system clipboard read/write (2 MiB cap) |
+| `builtin:system` | System inspection, direct timeout-bounded commands without shell injection, multi-monitor enumeration, and capture display switching |
+| `builtin:market` | Read-only curated plugin catalog discovery & recommendations, paired with external MCP connectors in [open-desktop-skills](https://github.com/jackjame2/open-desktop-skills) |
 
 ---
 
@@ -176,7 +160,7 @@ All screenshots below are sanitized captures from real desktop runs:
     </td>
     <td width="50%">
       <img src="assets/shot-plugin-market.webp" alt="Qicheng 18-Item Native Plugin Market and Bi-Directional MCP" width="100%" />
-      <p align="center"><strong>18-Item Plugin Market &amp; Bi-Directional MCP</strong> — 4 zero-Node.js built-in connectors + 1-line Claude Code / Grok endpoint.</p>
+      <p align="center"><strong>Plugin Market &amp; Bi-Directional MCP</strong> — 4 zero-Node.js built-in connectors + 1-line Claude Code / Grok endpoint.</p>
     </td>
   </tr>
   <tr>
@@ -258,10 +242,13 @@ shasum -a 256 QidiUnified-0.4.28-macos-universal2-candidate.dmg
 
 ---
 
-## Official Pages & Resources
+## Official Pages & Ecosystem Resources
 
 - **English Overview & Direct Downloads:** https://getqicheng.com/en.html
 - **Chinese Homepage (官网首页):** https://getqicheng.com/
+- **Interactive Skills & Capabilities Workbench (技能与实战工作台):** https://getqicheng.com/plugins.html
+- **Visual Plugin & Skill Studio (可视化制作工坊):** https://getqicheng.com/studio.html
+- **Unified Open Ecosystem Repository:** https://github.com/jackjame2/open-desktop-skills
 - **Everyday Office AI Automation (个人零代码办公):** https://getqicheng.com/ai-automation.html
 - **Mobile QR E2EE Remote Control (手机扫码控机):** https://getqicheng.com/remote-control.html
 - **SMB Lightweight RPA (企业轻量办公自动化):** https://getqicheng.com/enterprise-rpa.html
@@ -273,6 +260,7 @@ shasum -a 256 QidiUnified-0.4.28-macos-universal2-candidate.dmg
 
 ## Feedback & License
 
-- **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/jackjame2/qicheng-desktop/issues)
+- **Product Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/jackjame2/qicheng-desktop/issues)
+- **Skills, Themes, Companions & Connectors:** Submit via [`jackjame2/open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills) or build visually in [Qicheng Studio](https://getqicheng.com/studio.html)
 - **Security Vulnerabilities:** Please report privately via [GitHub Security Advisories](https://github.com/jackjame2/qicheng-desktop/security/advisories/new) (see [`SECURITY.md`](SECURITY.md))
 - **Documentation License:** Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) at your option.

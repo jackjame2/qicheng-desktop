@@ -1,4 +1,4 @@
-name: Validate Plugins & Source-Leak Firewall
+name: Validate Product Showcase, SHA-256 & Source-Leak Firewall
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate:
-    name: Schema v1 & Hard Source-Leak Firewall
+    name: Showcase Integrity, SHA-256 & Hard Source-Leak Firewall
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,5 +22,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run plugin schema & source-leak validator
+      - name: Run showcase, link, SHA-256 & source-leak validator
         run: python3 tools/validate_plugins.py

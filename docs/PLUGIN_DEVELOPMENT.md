@@ -1,7 +1,13 @@
-# Qicheng Desktop Plugin SDK & Community Marketplace Guide
-# 启程 Qicheng 插件开发与社区上架指南 (`schema: 1`)
+# Qicheng Desktop Plugin Architecture & Runtime Reference (`schema: 1`)
+# 启程 Qicheng 插件架构规范与开发指南 (`schema: 1`)
 
-[English](#english-guide) · [简体中文](#简体中文指南) · [Registry Index (`registry/plugins.json`)](../registry/plugins.json) · [Validator (`tools/validate_plugins.py`)](../tools/validate_plugins.py)
+[English](#english-guide) · [简体中文](#简体中文指南) · [Unified Open Ecosystem (`open-desktop-skills`)](https://github.com/jackjame2/open-desktop-skills) · [Interactive Skills Workbench](https://getqicheng.com/plugins.html) · [Visual Plugin Studio](https://getqicheng.com/studio.html)
+
+---
+
+> **Where Do Community Plugins & Skills Live?**  
+> All installable community extensions (**8 dual-format skills**, **2 stdio MCP connectors**, **2 declarative themes**, and **1 self-contained SVG companion**) are hosted exclusively in **[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** (indexed in [`registry/catalog.json`](https://github.com/jackjame2/open-desktop-skills/blob/main/registry/catalog.json)) to eliminate duplication.  
+> You can also design, live-preview, validate, and export ready-to-install `.zip` plugin packages visually in your browser with **[Qicheng Visual Plugin Studio](https://getqicheng.com/studio.html)** — zero local setup required!
 
 ---
 
@@ -10,12 +16,15 @@
 
 Qicheng Desktop uses an **Obsidian/Raycast-style local-first plugin model**. Everything outside the core Computer Use engine — right-click task menus, chat appearance themes, floating desktop companions, and external MCP connectors — is packaged as a plain local folder with a single `qidi-plugin.json` manifest (`schema: 1`).
 
-- **Machine-Readable Community Index:** [`registry/plugins.json`](../registry/plugins.json)
-- **Minimum Client Compatibility:** Host protocol `>= 5` (`menu` requires `>= 0.4.8`; `connector` requires `>= 0.4.7`)
+- **Unified Community Repository:** [https://github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)
+- **Unified Machine-Readable Catalog:** [`registry/catalog.json`](https://github.com/jackjame2/open-desktop-skills/blob/main/registry/catalog.json)
+- **Interactive Skills & Capabilities Workbench:** [https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)
+- **Visual Plugin & Skill Studio (No-Code Builder + Validator + `.zip` Export):** [https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)
+- **Minimum Client Compatibility:** Host protocol `>= 5` (`connector` requires `>= 0.4.7`; `menu` requires `>= 0.4.8`)
 - **Local Install Folder:**
   - **Windows:** `%LOCALAPPDATA%\Qidi2\plugins\<plugin-id>\`
   - **macOS:** `~/Library/Application Support/Qidi2/plugins/<plugin-id>/`
-- **How Users Install a Plugin:** Open Qicheng Desktop → **Settings → Plugins → Install** (**设置 → 插件 → 安装**) → select the plugin folder (`plugins/<id>/`). Qicheng validates the manifest, copies only regular files (rejecting all symlinks), and never auto-enables themes, companions, or connectors without your selection.
+- **How Users Install a Plugin:** Open Qicheng Desktop → **Settings → Plugins → Install** (**设置 → 插件 → 安装**) → select the plugin folder (`<id>/`, e.g., extracted from [Studio](https://getqicheng.com/studio.html) or cloned from [`open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills)). Qicheng validates the manifest, copies only regular files (rejecting all symlinks), and never auto-enables themes, companions, or connectors without your selection.
 
 ---
 
@@ -41,7 +50,7 @@ Every plugin folder **must** be named identically to its `id` and contain a vali
 
 #### 2.1 Menu Plugin (`kind: "menu"`)
 
-Adds right-click shortcuts to the desktop companion and tray menu. Selecting an item opens the main chat panel and fills `task` into the input box **without auto-sending** (and never overwrites text already typed by the user).
+Adds right-click shortcuts to the desktop companion and tray menu. Selecting an item opens the main chat panel and fills `task` into the input box **without auto-sending** (and never overwrites text already typed by the user). For cross-platform portability with Claude Code, Cursor, Codex, and Antigravity, pair `qidi-plugin.json` with `SKILL.md` per [`STANDARD.md`](https://github.com/jackjame2/open-desktop-skills/blob/main/STANDARD.md).
 
 ```json
 {
@@ -67,7 +76,7 @@ Adds right-click shortcuts to the desktop companion and tray menu. Selecting an 
 
 #### 2.2 Theme Plugin (`kind: "theme"`)
 
-Pure declarative color palette (and optional local background image) for the chat window — zero scripts, zero arbitrary CSS injection.
+Pure declarative color palette (and optional local background image) for the chat window — zero scripts, zero arbitrary CSS injection. Try customizing live in **[Theme Studio](https://getqicheng.com/studio.html?tool=theme)**.
 
 ```json
 {
@@ -104,7 +113,7 @@ Pure declarative color palette (and optional local background image) for the cha
 
 #### 2.3 Companion Plugin (`kind: "companion"`)
 
-A floating desktop companion rendered in a sandboxed WebView inside its own isolated origin (`https://qidi-plugins.local/<id>/<entry>` on Windows; `qidi-plugins://local/<id>/<entry>` on macOS).
+A floating desktop companion rendered in a sandboxed WebView inside its own isolated origin (`https://qidi-plugins.local/<id>/<entry>` on Windows; `qidi-plugins://local/<id>/<entry>` on macOS). Test all 9 states interactively in **[Companion Sandbox](https://getqicheng.com/studio.html?tool=companion)**.
 
 ```json
 {
@@ -138,7 +147,7 @@ A floating desktop companion rendered in a sandboxed WebView inside its own isol
 
 #### 2.4 Connector Plugin (`kind: "connector"`)
 
-Registers an external MCP server (`stdio` local command or `http` Streamable HTTP over `https://`) for the desktop agent.
+Registers an external MCP server (`stdio` local command or `http` Streamable HTTP over `https://`) for the desktop agent. Generate multi-client configs safely in **[Connector Wizard](https://getqicheng.com/studio.html?tool=connector)**.
 
 ```json
 {
@@ -176,19 +185,19 @@ Registers an external MCP server (`stdio` local command or `http` Streamable HTT
 2. **Declarative Themes:** Theme plugins can only set hex colors from the 18 allowlisted CSS variables plus an optional local background image.
 3. **Human-in-the-Loop Menus:** Menu plugins only populate the chat input box; they cannot auto-submit tasks or bypass confirmation prompts.
 4. **OS-Sealed Connector Secrets:** Connector manifests declare secret slots only; actual tokens are stored encrypted per user on the local machine (`connector-secrets.bin`).
-5. **No Symlinks / Path Traversal:** Both Qicheng's installer and this repository's CI validator reject symlinks, `..`, backslashes, absolute paths, binaries, and leaked secrets.
+5. **No Symlinks / Path Traversal:** Both Qicheng's installer and the `open-desktop-skills` CI validator reject symlinks, `..`, backslashes, absolute paths, binaries, and leaked secrets.
 
 ---
 
-### 4. Submit Your Plugin in 3 Steps (PR Guide)
+### 4. Submit Your Extension in 3 Steps (via `open-desktop-skills`)
 
-1. **Create your plugin folder:** Add `plugins/<your-plugin-id>/qidi-plugin.json`, `plugins/<your-plugin-id>/README.md` (and local assets such as `index.html` for companions).
-2. **Register it in `registry/plugins.json`:** Append your plugin metadata entry with matching `id`, `version`, `author`, `kind`, `path`, and raw `manifest_url`.
-3. **Validate locally & open a Pull Request:**
+1. **Build visually or locally:** Create your folder in **[Qicheng Visual Plugin Studio](https://getqicheng.com/studio.html)** or clone **[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** and place your package under `skills/<id>/`, `connectors/<id>/`, `themes/<id>/`, or `companions/<id>/`.
+2. **Register it in `registry/catalog.json`** (and `registry/skills.json` for dual-format skills) inside `open-desktop-skills`.
+3. **Validate locally & open a Pull Request against `jackjame2/open-desktop-skills`:**
    ```bash
-   python3 tools/validate_plugins.py
+   python tools/validate_skills.py
    ```
-   Ensure the validator exits with `0` (all schema checks, registry parity checks, and source/secret hygiene checks pass), then open a PR against `main`. GitHub Actions (`.github/workflows/validate-plugins.yml`) will automatically verify your submission.
+   Ensure the validator exits with `0`, then open a PR on [`jackjame2/open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills/pulls).
 
 ---
 
@@ -197,12 +206,15 @@ Registers an external MCP server (`stdio` local command or `http` Streamable HTT
 
 启程 Qicheng 采用类似 **Obsidian / Raycast 的本地开放插件架构**。桌面核心引擎之外的可扩展能力——右键快捷菜单（`menu`）、外观配色主题（`theme`）、悬浮桌面伙伴（`companion`）与外部 MCP 连接器（`connector`）——全部以纯静态插件文件夹 + `qidi-plugin.json`（`schema: 1`）清单形式分发，完全透明、可审计、保存在用户本机。
 
-- **社区机器可读索引：** [`registry/plugins.json`](../registry/plugins.json)
+- **统一开放生态仓库：** [https://github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)（全部 13 款扩展唯一托管地）
+- **统一机器可读索引：** [`registry/catalog.json`](https://github.com/jackjame2/open-desktop-skills/blob/main/registry/catalog.json)
+- **开放技能与实战工作台：** [https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)
+- **可视化插件制作工坊 Studio（零代码捏造 + 实时校验 + `.zip` 导出）：** [https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)
 - **客户端版本要求：** 宿主协议 `>= 5`（`connector` 需 `>= 0.4.7`，`menu` 需 `>= 0.4.8`）
 - **本机插件目录：**
   - **Windows：** `%LOCALAPPDATA%\Qidi2\plugins\<插件编号>\`
   - **macOS：** `~/Library/Application Support/Qidi2/plugins/<插件编号>/`
-- **用户安装方式：** 打开启程桌面端 → **设置 → 插件 → 安装** → 选中对应插件文件夹（如 `plugins/com.qicheng.office-starter`）。客户端会自动校验清单与文件边界，仅复制常规文件（拒绝软链接），且主题、伙伴与连接器需由用户手动启用。
+- **用户安装方式：** 在 [可视化制作工坊 Studio](https://getqicheng.com/studio.html) 导出 `.zip` 并解压，或从 [`open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills) 获取插件目录 → 打开启程桌面端 **设置 → 插件 → 安装** → 选中与插件 `id` 同名的文件夹即可零改名导入。
 
 ---
 
@@ -226,7 +238,7 @@ Registers an external MCP server (`stdio` local command or `http` Streamable HTT
 
 ### 2. 四类社区插件说明
 
-1. **菜单插件（`kind: "menu"`）：**
+1. **菜单插件 / 双格式技能（`kind: "menu"`）：**
    - 往桌面伙伴和托盘右键菜单追加最多 `12` 个任务项；每项仅允许 `label`（`<= 24` 字，无控制字符）和 `task`（`<= 2000` 字，无空字符）两个字段。
    - 点击菜单项只会把 `task` 填入主页面输入框（输入框已有内容时不覆盖），**插件绝不自动发送**，始终由用户确认。
 2. **主题插件（`kind: "theme"`）：**
@@ -242,12 +254,12 @@ Registers an external MCP server (`stdio` local command or `http` Streamable HTT
 
 ---
 
-### 3. 三步提交你的社区插件（PR 流程）
+### 3. 三步提交你的社区扩展（提交至 `open-desktop-skills`）
 
-1. **新建插件目录：** 在 `plugins/<你的插件编号>/` 下放入 `qidi-plugin.json`、`README.md` 及必要的本地静态资源（如伙伴的 `index.html`）。
-2. **登记静态索引：** 在 `registry/plugins.json` 的 `plugins` 数组中补充对应条目，确保 `id`、`version`、`author`、`kind`、`path` 与 `manifest_url` 完全一致。
-3. **本地一键校验并提交 PR：**
+1. **可视化制作或新建目录：** 直接在 **[可视化制作工坊 Studio](https://getqicheng.com/studio.html)** 生成并导出插件包，或克隆 **[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** 并在对应分类目录（`skills/`、`connectors/`、`themes/`、`companions/`）下放入插件文件夹。
+2. **登记统一索引：** 在 `open-desktop-skills` 的 `registry/catalog.json`（双格式技能同时更新 `registry/skills.json`）补充条目。
+3. **本地校验并提交 PR：**
    ```bash
-   python3 tools/validate_plugins.py
+   python tools/validate_skills.py
    ```
-   确认全部 schema 规则、索引一致性与安全防火墙校验 100% 通过后提交 Pull Request 到 `main` 分支，GitHub Actions CI 将自动复核。
+   确认全部校验 100% 通过后向 [`jackjame2/open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills/pulls) 发起 Pull Request，GitHub Actions 将自动复核。

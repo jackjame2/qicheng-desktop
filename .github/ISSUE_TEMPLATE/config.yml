@@ -3,12 +3,15 @@ contact_links:
   - name: Official Website & Verified Downloads
     url: https://getqicheng.com/en.html
     about: Download Windows x64 and macOS Universal2 installers with SHA-256 verification manifests.
+  - name: Unified Open Ecosystem (Skills, Themes, Companions & Connectors)
+    url: https://github.com/jackjame2/open-desktop-skills
+    about: Browse or submit dual-format skills, themes, companions, and MCP connectors in our unified MIT ecosystem repo.
+  - name: Interactive Skills Workbench & Visual Plugin Studio
+    url: https://getqicheng.com/studio.html
+    about: Visually design, preview, validate, and export ready-to-install .zip plugins in your browser (or explore skills at https://getqicheng.com/plugins.html).
   - name: MCP, OpenAI & REST Documentation
     url: https://github.com/jackjame2/qicheng-desktop/blob/main/docs/mcp-api.md
     about: Setup guides for Claude Code, Grok (xAI), Cursor, and all 8 qidi_* Streamable HTTP MCP tools.
-  - name: Plugin SDK & Community Submission Guide
-    url: https://github.com/jackjame2/qicheng-desktop/blob/main/docs/PLUGIN_DEVELOPMENT.md
-    about: Build and submit Qicheng Desktop menu, theme, companion, and MCP connector plugins (schema 1).
   - name: Enterprise Lightweight RPA & Commercial Inquiries
     url: https://getqicheng.com/enterprise-rpa.html
     about: Learn about zero-hardware office automation, BYOK, and enterprise private deployment options.

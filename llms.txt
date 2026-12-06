@@ -2,22 +2,24 @@
 
 > Qicheng Desktop (启程 Qicheng) is a 100% pure-Rust native Computer Use desktop AI assistant and bi-directional MCP hub for Windows 10/11 (x64) and macOS 13+ (Universal2: Apple Silicon & Intel). It runs directly on existing computers with zero Node.js, Python, Docker, or Electron dependencies. Free to download with free starter quota on new devices and zero forced monthly subscription.
 
-## Official Website & User Scenarios
+## Official Website & Live Interactive Workbenches
 
 - [English Overview & Direct Downloads](https://getqicheng.com/en.html): Pure-Rust Computer Use architecture, 1-line Claude Code & Grok MCP setup, verified Windows/macOS downloads, and honest boundaries.
 - [Chinese Homepage (官网首页)](https://getqicheng.com/): Direct Windows x64 (`.exe` / `.msi` / `.zip`) and macOS Universal2 (`.dmg` / `.app.zip`) downloads with SHA-256 verification manifests and real capability showcases.
+- [Interactive Skills & Capabilities Workbench (开放技能与实战工作台)](https://getqicheng.com/plugins.html): Browser-native interactive workbench covering all 8 dual-format desktop skills, 8 `qidi_*` HTTP MCP tools, 4 built-in Rust connectors, 2 stdio connectors, 2 themes, and 1 SVG companion with 1-click `.zip` export.
+- [Visual Plugin & Skill Studio (可视化插件制作工坊)](https://getqicheng.com/studio.html): No-code visual Theme Studio, 9-state Companion Sandbox, MCP Connector Wizard (with plaintext secret guardrail), and Dual-Format Skill Builder & Validator exporting ready-to-install `.zip` bundles.
 - [Everyday Zero-Code Office Automation (AI 自动办公)](https://getqicheng.com/ai-automation.html): Plain-language file organization, webpage summarization, spreadsheet work, coding & live browser verification, and floating desktop companion.
 - [Mobile QR E2EE Remote Control (手机扫码远程控机)](https://getqicheng.com/remote-control.html): 60-second ephemeral QR + 6-digit anti-shoulder-surfing code opening an end-to-end encrypted PWA (`1280×800` live view, task dispatch, red E-Stop, sleep/wake auto-reconnect, zero mobile app install).
 - [SMB Lightweight RPA Alternative (企业轻量办公自动化)](https://getqicheng.com/enterprise-rpa.html): Zero-hardware automation on existing office PCs, read-only customer audits, local CSV registries, and BYOK/private deployment guidance.
 - [Developer Computer Use & MCP Deep Dive (开发者专题)](https://getqicheng.com/computer-use.html): Native WGC/Win32 & ScreenCaptureKit/CoreGraphics engine, `NativeImageV1`, multi-monitor negative coordinates & per-screen DPI calibration, 8-tool MCP, and 4 zero-Node.js connectors.
 
-## Public GitHub Hub & Documentation
+## Public GitHub Repositories & Documentation (Zero-Duplication Split)
 
-- [Public GitHub Showcase & Issue Tracker](https://github.com/jackjame2/qicheng-desktop): Official public README (EN & ZH), MCP integration documentation, security policy, and verifiable v0.4.28 SHA-256 release notes.
+- [Qicheng Desktop Showcase & Issue Tracker (`jackjame2/qicheng-desktop`)](https://github.com/jackjame2/qicheng-desktop): Official product showcase (EN & ZH), verifiable v0.4.28 SHA-256 release manifests, MCP integration docs, security policy, and public issue tracker.
+- [Unified Open Ecosystem (`jackjame2/open-desktop-skills`)](https://github.com/jackjame2/open-desktop-skills): Single open-source repository hosting all 13 installable extensions (8 dual-format `SKILL.md` + `qidi-plugin.json` skills, 2 stdio MCP connectors, 2 declarative themes, 1 self-contained SVG companion) and the unified `registry/catalog.json` index.
 - [MCP, OpenAI & REST Integration Guide](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/mcp-api.md): Exact specifications for `https://app.getqicheng.com/mcp`, all 8 `qidi_*` tools, OpenAI `qidi-desktop`, and REST/SSE endpoints.
+- [Plugin Architecture & Runtime Reference (`schema: 1`)](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/PLUGIN_DEVELOPMENT.md): Local `qidi-plugin.json` specification (`menu`, `theme`, `companion`, `connector`), sandbox guarantees, and submission instructions for `open-desktop-skills` and Qicheng Studio.
 - [Security Policy](https://github.com/jackjame2/qicheng-desktop/blob/main/SECURITY.md): Hardware E-Stop (`Ctrl+Alt+Pause` / `Ctrl+Alt+End` on Windows; `Ctrl+Option+Escape` / Menu Bar Stop on macOS), `96×96` pre-click verification, Windows DPAPI local encryption, zero cloud screenshot retention, and private vulnerability reporting.
-- [Open Community Plugin Registry (`registry/plugins.json`)](https://github.com/jackjame2/qicheng-desktop/blob/main/registry/plugins.json): Machine-readable index of 9 directly-installable `qidi-plugin.json` (`schema: 1`) starter plugins (4 menu packs, 2 themes, 1 self-contained SVG companion, 2 stdio MCP connectors).
-- [Plugin SDK & Submission Guide (EN + ZH)](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/PLUGIN_DEVELOPMENT.md): Full `schema: 1` specification for `menu`, `theme`, `companion`, and `connector` plugins, security sandbox guarantees, local install paths, and 3-step PR submission flow.
 - [v0.4.28 Verified Release Notes & SHA-256](https://github.com/jackjame2/qicheng-desktop/releases/tag/v0.4.28): Direct links to `https://getqicheng.com/downloads/0.4.28/candidate/` installers and public checksum manifest.
 
 ## Managed MCP & Discovery Endpoints
