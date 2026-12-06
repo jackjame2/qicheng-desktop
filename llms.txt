@@ -1,0 +1,31 @@
+# Qicheng Desktop (启程 Qicheng)
+
+> Qicheng Desktop (启程 Qicheng) is a 100% pure-Rust native Computer Use desktop AI assistant and bi-directional MCP hub for Windows 10/11 (x64) and macOS 13+ (Universal2: Apple Silicon & Intel). It runs directly on existing computers with zero Node.js, Python, Docker, or Electron dependencies. Free to download with free starter quota on new devices and zero forced monthly subscription.
+
+## Official Website & User Scenarios
+
+- [English Overview & Direct Downloads](https://getqicheng.com/en.html): Pure-Rust Computer Use architecture, 1-line Claude Code & Grok MCP setup, verified Windows/macOS downloads, and honest boundaries.
+- [Chinese Homepage (官网首页)](https://getqicheng.com/): Direct Windows x64 (`.exe` / `.msi` / `.zip`) and macOS Universal2 (`.dmg` / `.app.zip`) downloads with SHA-256 verification manifests and real capability showcases.
+- [Everyday Zero-Code Office Automation (AI 自动办公)](https://getqicheng.com/ai-automation.html): Plain-language file organization, webpage summarization, spreadsheet work, coding & live browser verification, and floating desktop companion.
+- [Mobile QR E2EE Remote Control (手机扫码远程控机)](https://getqicheng.com/remote-control.html): 60-second ephemeral QR + 6-digit anti-shoulder-surfing code opening an end-to-end encrypted PWA (`1280×800` live view, task dispatch, red E-Stop, sleep/wake auto-reconnect, zero mobile app install).
+- [SMB Lightweight RPA Alternative (企业轻量办公自动化)](https://getqicheng.com/enterprise-rpa.html): Zero-hardware automation on existing office PCs, read-only customer audits, local CSV registries, and BYOK/private deployment guidance.
+- [Developer Computer Use & MCP Deep Dive (开发者专题)](https://getqicheng.com/computer-use.html): Native WGC/Win32 & ScreenCaptureKit/CoreGraphics engine, `NativeImageV1`, multi-monitor negative coordinates & per-screen DPI calibration, 8-tool MCP, and 4 zero-Node.js connectors.
+
+## Public GitHub Hub & Documentation
+
+- [Public GitHub Showcase & Issue Tracker](https://github.com/jackjame2/qicheng-desktop): Official public README (EN & ZH), MCP integration documentation, security policy, and verifiable v0.4.28 SHA-256 release notes.
+- [MCP, OpenAI & REST Integration Guide](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/mcp-api.md): Exact specifications for `https://app.getqicheng.com/mcp`, all 8 `qidi_*` tools, OpenAI `qidi-desktop`, and REST/SSE endpoints.
+- [Security Policy](https://github.com/jackjame2/qicheng-desktop/blob/main/SECURITY.md): Hardware E-Stop (`Ctrl+Alt+Pause` / `Ctrl+Alt+End` on Windows; `Ctrl+Option+Escape` / Menu Bar Stop on macOS), `96×96` pre-click verification, Windows DPAPI local encryption, zero cloud screenshot retention, and private vulnerability reporting.
+- [v0.4.28 Verified Release Notes & SHA-256](https://github.com/jackjame2/qicheng-desktop/releases/tag/v0.4.28): Direct links to `https://getqicheng.com/downloads/0.4.28/candidate/` installers and public checksum manifest.
+
+## Managed MCP & Discovery Endpoints
+
+- [Streamable HTTP MCP Endpoint](https://app.getqicheng.com/mcp): Opt-in bi-directional MCP server (`2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`) exposing `qidi_run_task`, `qidi_get_task`, `qidi_status`, `qidi_list_devices`, `qidi_pause`, `qidi_resume`, `qidi_screenshot`, and `qidi_stop_task`.
+- [MCP Server Discovery Card](https://getqicheng.com/.well-known/mcp/server-card.json): Machine-readable server metadata for MCP clients and registries.
+- [Full Site Knowledge Base](https://getqicheng.com/llms-full.txt): Detailed product specifications and FAQs.
+
+## Quick 1-Line MCP Setup
+
+- **Claude Code CLI:** `claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/mcp --header "Authorization: Bearer $QIDI_API_KEY"`
+- **Grok (xAI Responses API):** `{"type":"mcp","server_url":"https://app.getqicheng.com/mcp","server_label":"qicheng","authorization":"${QIDI_API_KEY}"}` (pass only the raw key token without `Bearer `, because xAI prepends `Bearer ` automatically).
+- **4 Zero-Node.js Built-In Connectors:** `builtin:filesystem`, `builtin:clipboard`, `builtin:system`, `builtin:market`.

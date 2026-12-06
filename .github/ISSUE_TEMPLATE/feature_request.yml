@@ -1,0 +1,48 @@
+name: Feature or Connector Request
+description: Suggest a new desktop capability, built-in connector, MCP improvement, or workflow enhancement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for **Qicheng Desktop**, a new zero-Node.js connector, or an MCP workflow improvement? Tell us what problem it solves.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Native Desktop Computer Use & Vision
+        - MCP / OpenAI / REST API
+        - Built-in Zero-Node.js Connectors & Plugin Market
+        - Mobile QR E2EE Remote Supervision
+        - Safety, Audit & E-Stop Controls
+        - Windows / macOS Platform Integration
+        - Documentation & Examples
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Need
+      description: What real desktop or developer workflow are you trying to accomplish?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the feature, connector, or MCP tool behavior you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Target OS & AI Client (Optional)
+      description: Mention Windows/macOS, multi-monitor setup, or external AI clients (Claude Code, Grok, Cursor, etc.).
+    validations:
+      required: false

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Website & Verified Downloads
+    url: https://getqicheng.com/en.html
+    about: Download Windows x64 and macOS Universal2 installers with SHA-256 verification manifests.
+  - name: MCP, OpenAI & REST Documentation
+    url: https://github.com/jackjame2/qicheng-desktop/blob/main/docs/mcp-api.md
+    about: Setup guides for Claude Code, Grok (xAI), Cursor, and all 8 qidi_* Streamable HTTP MCP tools.
+  - name: Enterprise Lightweight RPA & Commercial Inquiries
+    url: https://getqicheng.com/enterprise-rpa.html
+    about: Learn about zero-hardware office automation, BYOK, and enterprise private deployment options.
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/jackjame2/qicheng-desktop/security/advisories/new
+    about: Submit security reports privately instead of opening a public issue.

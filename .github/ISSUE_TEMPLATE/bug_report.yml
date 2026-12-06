@@ -1,0 +1,81 @@
+name: Bug Report
+description: Report a bug in Qicheng Desktop, multi-monitor capture, mobile QR E2EE remote, or MCP/OpenAI/REST integration.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **Qicheng Desktop**!
+        - For **security vulnerabilities**, please DO NOT post publicly — use [GitHub Security Advisories](https://github.com/jackjame2/qicheng-desktop/security/advisories/new).
+        - Please redact all API keys, personal tokens, and private desktop content before submitting.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - macOS 13+ (Apple Silicon)
+        - macOS 13+ (Intel)
+        - Mobile E2EE PWA (WeChat / Mobile Browser)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Qicheng Desktop Version
+      description: Found in Settings or the installer filename (for example, v0.4.28).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Desktop Computer Use (capture / clicks / typing)
+        - Multi-Monitor & DPI Scaling
+        - Streamable HTTP MCP (Claude Code / Grok / Cursor)
+        - OpenAI / REST External API
+        - Built-in Connectors (filesystem / clipboard / system / market)
+        - Mobile 60s QR E2EE Remote Control
+        - Hardware E-Stop / Safety Controls
+        - Installer / Verification (EXE / MSI / DMG)
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Clear, concise description of the issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal numbered steps to reproduce the behavior (open app, run tool/prompt, observe result).
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Display & Client Details (Optional)
+      description: Multi-monitor layout/DPI scaling (e.g. 150% primary + 100% left secondary), MCP client name & version (Claude Code, Grok, Cursor), or redacted error code.
+    validations:
+      required: false
