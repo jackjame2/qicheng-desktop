@@ -16,6 +16,8 @@
 - [Public GitHub Showcase & Issue Tracker](https://github.com/jackjame2/qicheng-desktop): Official public README (EN & ZH), MCP integration documentation, security policy, and verifiable v0.4.28 SHA-256 release notes.
 - [MCP, OpenAI & REST Integration Guide](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/mcp-api.md): Exact specifications for `https://app.getqicheng.com/mcp`, all 8 `qidi_*` tools, OpenAI `qidi-desktop`, and REST/SSE endpoints.
 - [Security Policy](https://github.com/jackjame2/qicheng-desktop/blob/main/SECURITY.md): Hardware E-Stop (`Ctrl+Alt+Pause` / `Ctrl+Alt+End` on Windows; `Ctrl+Option+Escape` / Menu Bar Stop on macOS), `96×96` pre-click verification, Windows DPAPI local encryption, zero cloud screenshot retention, and private vulnerability reporting.
+- [Open Community Plugin Registry (`registry/plugins.json`)](https://github.com/jackjame2/qicheng-desktop/blob/main/registry/plugins.json): Machine-readable index of 9 directly-installable `qidi-plugin.json` (`schema: 1`) starter plugins (4 menu packs, 2 themes, 1 self-contained SVG companion, 2 stdio MCP connectors).
+- [Plugin SDK & Submission Guide (EN + ZH)](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/PLUGIN_DEVELOPMENT.md): Full `schema: 1` specification for `menu`, `theme`, `companion`, and `connector` plugins, security sandbox guarantees, local install paths, and 3-step PR submission flow.
 - [v0.4.28 Verified Release Notes & SHA-256](https://github.com/jackjame2/qicheng-desktop/releases/tag/v0.4.28): Direct links to `https://getqicheng.com/downloads/0.4.28/candidate/` installers and public checksum manifest.
 
 ## Managed MCP & Discovery Endpoints

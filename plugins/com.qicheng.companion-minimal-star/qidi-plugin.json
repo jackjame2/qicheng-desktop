@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "com.qicheng.companion-minimal-star",
+  "name": "黑曜星芒极简伙伴",
+  "version": "1.0.0",
+  "author": "Qicheng Official",
+  "description": "零外部依赖的黑曜石与香槟金四角星芒桌面伙伴，平滑响应离线、待机、思考、执行、新消息、完成、暂停与异常状态。",
+  "kind": "companion",
+  "companion": {
+    "entry": "index.html",
+    "width": 176,
+    "height": 176,
+    "shape": "rect"
+  }
+}

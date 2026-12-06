@@ -30,6 +30,15 @@ Before critical UI interactions, Qicheng performs a local `96×96` pixel verific
 - Every externally submitted task is visibly tagged `[via <key_name>]` inside the desktop conversation stream.
 - Audit logs record metadata only (timestamp, endpoint, key label, status code) — plaintext API keys and message bodies are never written to audit logs.
 
+### 1.6 Open Plugin Sandbox & Public Repository Isolation
+- **Strict Public Registry Scope:** `jackjame2/qicheng-desktop` is strictly a public showcase, release checksum verification portal, and community plugin registry (`qidi-plugin.json` `schema: 1`) containing **zero private desktop engine source code**. Repository isolation is enforced mechanically via strict `.gitignore` rules and an automated CI source-leak & secret firewall (`tools/validate_plugins.py`) on every push and pull request.
+- **Local Plugin Sandbox Guarantees:**
+  - **Companions (`kind: "companion"`):** Run in an isolated origin (`https://qidi-plugins.local/`) with zero access to account tokens, chat history, clipboard, or screen captures, and only 4 allowlisted `postMessage` actions (`ready`, `show_chat`, `drag`, `menu`).
+  - **Themes (`kind: "theme"`):** Pure declarative hex values restricted to 18 allowlisted CSS color variables plus an optional local background image — zero scripts.
+  - **Menus (`kind: "menu"`):** Populate the desktop input box only and never auto-send tasks.
+  - **Connectors (`kind: "connector"`):** Declare secret slots only (`env` or `header`) without embedding keys; actual tokens are sealed locally per user in `connector-secrets.bin` using OS-native encryption.
+  - **Path Safety:** Symlinks, parent traversal (`..`), drive letters, and backslashes are rejected by both the desktop installer and CI validation.
+
 ---
 
 ## 2. Verifying Official Releases

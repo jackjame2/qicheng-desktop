@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "com.qicheng.connector-github",
+  "name": "GitHub MCP 连接器",
+  "version": "1.0.0",
+  "author": "Qicheng Official",
+  "description": "通过本地 stdio 接入 @modelcontextprotocol/server-github，支持仓库检索、Issue/PR 管理与代码审查；令牌由客户端本机加密托管，绝不写入清单。",
+  "kind": "connector",
+  "connector": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-github"
+    ],
+    "secrets": [
+      {
+        "name": "github_token",
+        "label": "GitHub Personal Access Token",
+        "env": "GITHUB_PERSONAL_ACCESS_TOKEN"
+      }
+    ]
+  }
+}

@@ -11,15 +11,17 @@
 [![English](https://img.shields.io/badge/English-getqicheng.com%2Fen.html-1f2937?style=flat-square)](https://getqicheng.com/en.html)
 [![版本发布](https://img.shields.io/badge/Release-v0.4.28-2563eb?style=flat-square)](https://github.com/jackjame2/qicheng-desktop/releases/tag/v0.4.28)
 [![MCP 文档](https://img.shields.io/badge/MCP-Streamable%20HTTP-059669?style=flat-square)](docs/mcp-api.md)
+[![开放插件商城](https://img.shields.io/badge/开放插件商城-9%20款官方起步包-d97706?style=flat-square)](#开放插件商城)
+[![CI 校验](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml/badge.svg)](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml)
 [![文档协议](https://img.shields.io/badge/Docs%20License-MIT%20%2F%20Apache--2.0-6b7280?style=flat-square)](LICENSE-MIT)
 
-[简体中文](README_CN.md) · [English](README.md) · [MCP / API 接入指南](docs/mcp-api.md) · [安全说明](SECURITY.md) · [官方网站](https://getqicheng.com/)
+[简体中文](README_CN.md) · [English](README.md) · [开放插件商城](#开放插件商城) · [插件开发指南](docs/PLUGIN_DEVELOPMENT.md) · [MCP / API 接入指南](docs/mcp-api.md) · [安全说明](SECURITY.md) · [官方网站](https://getqicheng.com/)
 
 </div>
 
 ---
 
-> **仓库说明：** 本仓库为 **启程 Qicheng（Qicheng Desktop）** 的官方公开文档、版本 SHA-256 校验发布页、双向 MCP 接入指南与公开问题反馈区。客户端安装包通过官网 [https://getqicheng.com/](https://getqicheng.com/) 提供公开 SHA-256 校验下载，桌面核心引擎闭源独立维护。
+> **仓库说明：** 本仓库为 **启程 Qicheng（Qicheng Desktop）** 的官方公开文档、**开放社区插件商城（`qidi-plugin.json` `schema: 1`）**、版本 SHA-256 校验发布页、双向 MCP 接入指南与公开问题反馈区。客户端安装包通过官网 [https://getqicheng.com/](https://getqicheng.com/) 提供公开 SHA-256 校验下载，桌面核心引擎闭源并在物理隔离的私有仓库独立维护。
 
 ---
 
@@ -90,6 +92,38 @@ claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/
 - `builtin:clipboard`：Windows / macOS 原生剪贴板读写
 - `builtin:system`：系统信息、安全命令、多显示器枚举与采集屏幕动态切换
 - `builtin:market`：18 项原生插件市场与自定义 MCP 服务器（Playwright、Chrome DevTools、GitHub、Memory 等）扩展
+
+---
+
+## 开放插件商城
+
+启程 Qicheng 采用类似 **Obsidian / Raycast 的开放本机插件体系**（`qidi-plugin.json`，`schema: 1`），支持右键快捷任务菜单（`menu`）、声明式配色主题（`theme`）、零外链隔离桌面伙伴（`companion`）与外部 MCP 连接器（`connector`），全部插件透明可审计、保存在本机、无需上传云端。
+
+- **社区静态索引（机器可读）：** [`registry/plugins.json`](registry/plugins.json)
+- **中英文插件开发与上架指南：** [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md)
+- **自动校验与源码防泄漏防火墙：** [`tools/validate_plugins.py`](tools/validate_plugins.py)（GitHub Actions 每次推送与 PR 自动执行）
+
+### 官方起步插件目录（9 款开箱即装）
+
+| 插件名称 | 插件编号与目录 | 类型 | 简介 |
+| :--- | :--- | :--- | :--- |
+| **日常办公效率套件** | [`com.qicheng.office-starter`](plugins/com.qicheng.office-starter/) | `menu` | 5 项零代码办公快捷任务：整理桌面文件、长网页提炼摘要、剪贴板文字润色、整理会议纪要、先预览后确认批量重命名 |
+| **微信只读客户盘点** | [`com.qicheng.wechat-readonly-audit`](plugins/com.qicheng.wechat-readonly-audit/) | `menu` | 3 项严格只读客户盘点任务：全程只读、零发送、零加好友、零改备注、未读会话绝不编造内容 |
+| **创作者多平台运营助手** | [`com.qicheng.creator-ops`](plugins/com.qicheng.creator-ops/) | `menu` | 4 项创作者快捷任务：抖音创作者中心写图文、闲鱼服务文案与主图整理、双周运营执行日历、短视频分镜脚本 |
+| **开发者构建与联调套件** | [`com.qicheng.dev-builder`](plugins/com.qicheng.dev-builder/) | `menu` | 4 项工程师快捷任务：写互动网页并浏览器打开验证、Python 建模输出 Excel 表、检查本地项目目录结构、MCP 联调清单 |
+| **暖黑曜香槟金主题** | [`com.qicheng.theme-obsidian-gold`](plugins/com.qicheng.theme-obsidian-gold/) | `theme` | 基于 Claude 排版的暖黑曜石深色 + 香槟金强调色配色，严格遵循 18 个白名单 CSS 颜色变量 |
+| **暖象牙纸墨日间主题** | [`com.qicheng.theme-ivory-paper`](plugins/com.qicheng.theme-ivory-paper/) | `theme` | 面向白天长时间阅读与写作的暖象牙纸张低刺眼配色，温润棕铜与炭墨高对比排版 |
+| **黑曜星芒极简伙伴** | [`com.qicheng.companion-minimal-star`](plugins/com.qicheng.companion-minimal-star/) | `companion` | 100% 本地自包含、零外部 CDN 的黑曜石四角星芒 SVG 桌面伙伴，平滑响应全部运行状态 |
+| **Playwright 浏览器连接器** | [`com.qicheng.connector-playwright`](plugins/com.qicheng.connector-playwright/) | `connector` | 通过本机 `stdio` 接入 `@playwright/mcp@latest`，赋予启程结构化 DOM 浏览与页面验证能力 |
+| **GitHub MCP 连接器** | [`com.qicheng.connector-github`](plugins/com.qicheng.connector-github/) | `connector` | 通过本机 `stdio` 接入 `@modelcontextprotocol/server-github`，仅声明 `GITHUB_PERSONAL_ACCESS_TOKEN` 槽位，绝不内置密钥 |
+
+### 3 步本地安装插件
+
+1. 下载或克隆本仓库，找到 `plugins/<插件编号>/` 文件夹。
+2. 打开启程桌面客户端 → **设置 → 插件 → 安装**。
+3. 选中该插件文件夹即可校验并复制到本机插件目录（Windows：`%LOCALAPPDATA%\Qidi2\plugins\<插件编号>\`；macOS：`~/Library/Application Support/Qidi2/plugins/<插件编号>\`）。
+
+欢迎开发者与创作者提交自己的右键任务包、配色主题、桌面伙伴或 MCP 连接器！请查阅 [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md) 或发起 [插件上架申请](https://github.com/jackjame2/qicheng-desktop/issues/new?template=submit_plugin.yml)。
 
 ---
 

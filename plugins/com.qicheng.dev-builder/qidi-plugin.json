@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "com.qicheng.dev-builder",
+  "name": "开发者构建与联调套件",
+  "version": "1.0.0",
+  "author": "Qicheng Official",
+  "description": "面向开发者与工程师的 4 项桌面构建与验证任务：写互动网页并浏览器打开验证、Python 建模输出 Excel 表、检查本地项目目录结构、生成 MCP 联调测试清单。",
+  "kind": "menu",
+  "menu": {
+    "items": [
+      {
+        "label": "写互动网页并浏览器打开验证",
+        "task": "请先确认我想制作的互动网页需求与保存目录，随后编写完整的单文件或轻量前端页面代码（确保零外部失效依赖、响应式布局清晰），直接在本机默认浏览器中打开并亲自操作验证交互、控制台无报错、布局无遮挡后，把文件路径和验证结果反馈给我。"
+      },
+      {
+        "label": "Python 建模输出 Excel 表",
+        "task": "请根据我提供的数据文件或业务参数，使用本机 Python 编写清晰可复现的数据清洗/建模脚本，导出排版规范的 Excel（.xlsx）工作簿（含汇总指标页、明细数据页、冻结首行与清晰列宽），同时在对话里汇报核心统计结果、异常值提醒以及脚本与表格的保存路径。"
+      },
+      {
+        "label": "检查本地项目目录结构",
+        "task": "请以只读方式检查我指定的本地代码项目目录结构：列出主要模块分层、关键配置文件、入口文件、测试目录与依赖概况，指出可能存在的大文件/未忽略构建产物或敏感文件提交风险，输出一份简洁清晰的架构速览报告（不修改任何源代码文件）。"
+      },
+      {
+        "label": "生成 MCP 联调测试清单",
+        "task": "请帮我生成一份针对 Qicheng Desktop 双向 MCP（Streamable HTTP `https://app.getqicheng.com/mcp`）或本地 stdio MCP 连接器的端到端联调测试清单，覆盖：1）环境变量 `QIDI_API_KEY` 注入（绝不硬编码明文密钥）；2）只读工具（`qidi_status` / `qidi_list_devices` / `qidi_screenshot`）校验；3）写权限工具（`qidi_run_task` / `qidi_get_task` / `qidi_pause` / `qidi_resume`）边界与硬件急停不可远程解锁测试；4）常见错误码（如 `duplicate_bearer_prefix`、`interface_disabled`、`key_cannot_operate`）排查步骤。"
+      }
+    ]
+  }
+}

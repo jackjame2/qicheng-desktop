@@ -1,0 +1,26 @@
+name: Validate Plugins & Source-Leak Firewall
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Schema v1 & Hard Source-Leak Firewall
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run plugin schema & source-leak validator
+        run: python3 tools/validate_plugins.py

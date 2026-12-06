@@ -6,6 +6,9 @@ contact_links:
   - name: MCP, OpenAI & REST Documentation
     url: https://github.com/jackjame2/qicheng-desktop/blob/main/docs/mcp-api.md
     about: Setup guides for Claude Code, Grok (xAI), Cursor, and all 8 qidi_* Streamable HTTP MCP tools.
+  - name: Plugin SDK & Community Submission Guide
+    url: https://github.com/jackjame2/qicheng-desktop/blob/main/docs/PLUGIN_DEVELOPMENT.md
+    about: Build and submit Qicheng Desktop menu, theme, companion, and MCP connector plugins (schema 1).
   - name: Enterprise Lightweight RPA & Commercial Inquiries
     url: https://getqicheng.com/enterprise-rpa.html
     about: Learn about zero-hardware office automation, BYOK, and enterprise private deployment options.

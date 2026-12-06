@@ -11,15 +11,17 @@
 [![官网 (中文)](https://img.shields.io/badge/官网-getqicheng.com-1f2937?style=flat-square)](https://getqicheng.com/)
 [![Release](https://img.shields.io/badge/Release-v0.4.28-2563eb?style=flat-square)](https://github.com/jackjame2/qicheng-desktop/releases/tag/v0.4.28)
 [![MCP Endpoint](https://img.shields.io/badge/MCP-Streamable%20HTTP-059669?style=flat-square)](docs/mcp-api.md)
+[![Plugin Marketplace](https://img.shields.io/badge/Plugins-9%20Starter%20Packs-d97706?style=flat-square)](#open-plugin-marketplace)
+[![Validate Plugins](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml/badge.svg)](https://github.com/jackjame2/qicheng-desktop/actions/workflows/validate-plugins.yml)
 [![License](https://img.shields.io/badge/Docs%20License-MIT%20%2F%20Apache--2.0-6b7280?style=flat-square)](LICENSE-MIT)
 
-[English](README.md) · [简体中文](README_CN.md) · [MCP & API Guide](docs/mcp-api.md) · [Security Policy](SECURITY.md) · [Official Website](https://getqicheng.com/en.html)
+[English](README.md) · [简体中文](README_CN.md) · [Open Plugin Marketplace](#open-plugin-marketplace) · [Plugin SDK](docs/PLUGIN_DEVELOPMENT.md) · [MCP & API Guide](docs/mcp-api.md) · [Security Policy](SECURITY.md) · [Official Website](https://getqicheng.com/en.html)
 
 </div>
 
 ---
 
-> **Repository Scope:** This is the official public documentation, release verification portal (SHA-256 manifests), MCP integration hub, and public issue tracker for **Qicheng Desktop** (`https://getqicheng.com/`). The Qicheng desktop binary installers are distributed via our official website with verifiable SHA-256 checksums; the proprietary desktop engine source code is maintained privately.
+> **Repository Scope:** This is the official public documentation, **Open Community Plugin Marketplace (`schema: 1`)**, release verification portal (SHA-256 manifests), MCP integration hub, and public issue tracker for **Qicheng Desktop** (`https://getqicheng.com/`). The Qicheng desktop binary installers are distributed via our official website with verifiable SHA-256 checksums; the proprietary desktop engine source code is maintained privately in a strictly isolated repository.
 
 ---
 
@@ -108,6 +110,38 @@ Actions that can execute natively never fall back to slow pixel clicking:
 | `builtin:clipboard` | Native Windows & macOS system clipboard read/write |
 | `builtin:system` | System inspection, safe local commands, multi-monitor enumeration, and capture display switching |
 | `builtin:market` | Discovery and management across the 18-item native plugin market and custom MCP servers (Playwright, Chrome DevTools, GitHub, Memory, etc.) |
+
+---
+
+## Open Plugin Marketplace
+
+Qicheng Desktop supports an **Obsidian/Raycast-style local plugin architecture** (`qidi-plugin.json`, `schema: 1`) covering right-click workflow menus (`menu`), allowlisted color palettes (`theme`), sandboxed offline desktop companions (`companion`), and local/HTTPS MCP connectors (`connector`).
+
+- **Machine-Readable Registry Index:** [`registry/plugins.json`](registry/plugins.json)
+- **Plugin SDK & PR Submission Guide (EN + 中文):** [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md)
+- **Automated Schema & Security Validator:** [`tools/validate_plugins.py`](tools/validate_plugins.py) (enforced by GitHub Actions on every push & PR)
+
+### Official Starter Plugins (9 Directly-Installable Packs)
+
+| Plugin | ID & Folder | Kind | Summary |
+| :--- | :--- | :--- | :--- |
+| **Everyday Office Starter Pack** | [`com.qicheng.office-starter`](plugins/com.qicheng.office-starter/) | `menu` | 5 office shortcuts: desktop tidying, webpage summary, clipboard polish, meeting minutes, preview-first batch rename |
+| **WeChat Read-Only Customer Audit** | [`com.qicheng.wechat-readonly-audit`](plugins/com.qicheng.wechat-readonly-audit/) | `menu` | 3 strictly read-only customer audit & follow-up templates (zero send, zero add-friend, zero remark edit, zero unread fabrication) |
+| **Creator Cross-Platform Ops Pack** | [`com.qicheng.creator-ops`](plugins/com.qicheng.creator-ops/) | `menu` | 4 creator workflows: Douyin Creator Center posts, Xianyu listing prep, 14-day ops calendar, short-video storyboards |
+| **Developer Builder & MCP Kit** | [`com.qicheng.dev-builder`](plugins/com.qicheng.dev-builder/) | `menu` | 4 dev workflows: interactive webpage + live browser check, Python-to-Excel modeling, repo audit, MCP test checklist |
+| **Warm Obsidian & Champagne Gold** | [`com.qicheng.theme-obsidian-gold`](plugins/com.qicheng.theme-obsidian-gold/) | `theme` | Warm obsidian dark palette with brushed champagne gold accents (18 allowlisted CSS color tokens) |
+| **Warm Ivory Paper (Daytime)** | [`com.qicheng.theme-ivory-paper`](plugins/com.qicheng.theme-ivory-paper/) | `theme` | Clean daytime warm-ivory reading palette with crisp charcoal ink & warm bronze accents |
+| **Obsidian Minimal Star Companion** | [`com.qicheng.companion-minimal-star`](plugins/com.qicheng.companion-minimal-star/) | `companion` | Self-contained zero-CDN obsidian & champagne 4-point star SVG companion responding smoothly to all Qicheng states |
+| **Playwright Browser MCP Connector** | [`com.qicheng.connector-playwright`](plugins/com.qicheng.connector-playwright/) | `connector` | Local `stdio` connector for `@playwright/mcp@latest` structured DOM browsing & automated web verification |
+| **GitHub MCP Connector** | [`com.qicheng.connector-github`](plugins/com.qicheng.connector-github/) | `connector` | Local `stdio` connector for `@modelcontextprotocol/server-github`; declares `GITHUB_PERSONAL_ACCESS_TOKEN` without embedding secrets |
+
+### Install Any Plugin Locally in 3 Steps
+
+1. Clone or download this repository and locate the plugin folder under `plugins/<plugin-id>/`.
+2. Open **Qicheng Desktop** → **Settings → Plugins → Install** (**设置 → 插件 → 安装**).
+3. Select the plugin folder (`plugins/<plugin-id>/`). Qicheng validates `qidi-plugin.json` and copies it into `%LOCALAPPDATA%\Qidi2\plugins\<plugin-id>\` (Windows) or `~/Library/Application Support/Qidi2/plugins/<plugin-id>/` (macOS).
+
+Want to share your own menu pack, theme, companion, or MCP connector? Follow the 3-step PR workflow in [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md) or open a [Plugin Submission Issue](https://github.com/jackjame2/qicheng-desktop/issues/new?template=submit_plugin.yml).
 
 ---
 

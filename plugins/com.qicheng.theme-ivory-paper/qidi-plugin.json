@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "com.qicheng.theme-ivory-paper",
+  "name": "暖象牙纸墨日间主题",
+  "version": "1.0.0",
+  "author": "Qicheng Official",
+  "description": "面向白天长时间阅读与写作的暖象牙纸张配色主题，降低纯白刺眼感，搭配温润棕铜与炭墨文字对比。",
+  "kind": "theme",
+  "theme": {
+    "base": "claude",
+    "vars": {
+      "--bg": "#faf7f0",
+      "--panel": "#f4efe4",
+      "--panel-2": "#ebe4d5",
+      "--card": "#fffdf8",
+      "--line": "#dfd6c5",
+      "--line-2": "#cfc3ae",
+      "--ink": "#1f1c18",
+      "--ink-2": "#4c453c",
+      "--ink-3": "#7a7063",
+      "--violet": "#9c6631",
+      "--violet-bg": "#f2e7d8",
+      "--violet-hover": "#845324",
+      "--green": "#2f7d57",
+      "--green-bg": "#e6f3ec",
+      "--blue": "#2c5d8f",
+      "--danger": "#c4453d",
+      "--btn-bg": "#231f1a",
+      "--btn-fg": "#faf7f0"
+    }
+  }
+}

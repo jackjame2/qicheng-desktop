@@ -1,0 +1,76 @@
+name: Submit a Community Plugin
+description: Propose or submit a new Qicheng Desktop plugin (menu, theme, companion, or MCP connector) to the Open Plugin Marketplace.
+title: "[Plugin]: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to the **Qicheng Desktop Open Plugin Marketplace**!
+        Before opening this issue (or accompanying Pull Request), please read [`docs/PLUGIN_DEVELOPMENT.md`](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/PLUGIN_DEVELOPMENT.md) and run `python3 tools/validate_plugins.py`.
+
+  - type: input
+    id: plugin_id
+    attributes:
+      label: Plugin ID
+      description: Must match `^[a-z0-9][a-z0-9.-]{0,63}$` with no `..` (e.g., `com.yourname.my-plugin`).
+      placeholder: com.yourname.my-plugin
+    validations:
+      required: true
+
+  - type: dropdown
+    id: plugin_kind
+    attributes:
+      label: Plugin Kind
+      options:
+        - menu (Right-click prompt templates)
+        - theme (Allowlisted 18-variable palette)
+        - companion (Self-contained local HTML/SVG companion)
+        - connector (External stdio / HTTPS MCP server)
+    validations:
+      required: true
+
+  - type: input
+    id: plugin_name
+    attributes:
+      label: Display Name (ZH / EN)
+      description: Concise display name (`<= 60` chars in `qidi-plugin.json`).
+      placeholder: My Workflow Pack / 我的效率套件
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What Does This Plugin Do?
+      description: Briefly explain the workflow, appearance, or MCP integration it adds.
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety & Permission Notes
+      description: Confirm zero hardcoded API keys/tokens, zero external CDNs (for companions), and any local prerequisites (e.g., Node.js for `npx` stdio connectors).
+    validations:
+      required: true
+
+  - type: input
+    id: pr_link
+    attributes:
+      label: Pull Request or Repository URL (Optional)
+      placeholder: https://github.com/jackjame2/qicheng-desktop/pull/...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checklist
+      options:
+        - label: My plugin uses `schema: 1` and folder name matches `qidi-plugin.json`'s `id`.
+          required: true
+        - label: My plugin contains zero API keys, personal data, symlinks, or executable binaries.
+          required: true
+        - label: I ran `python3 tools/validate_plugins.py` locally with 0 errors.
+          required: true

@@ -1,0 +1,47 @@
+# ==============================================================================
+# Hard Isolation Guardrail for jackjame2/qicheng-desktop (Public Showcase &
+# Community Plugin Marketplace). Private desktop engine sources, build scripts,
+# installers, binaries, secrets, and local databases MUST NEVER enter this repo.
+# ==============================================================================
+
+# Private engine source & Rust workspace files
+*.rs
+Cargo.toml
+Cargo.lock
+crates/
+target/
+
+# Internal deployment, operations & automation scripts
+*.ps1
+*.sh
+deploy/
+scripts/
+ops-kit/
+release/
+
+# Installers, executables, debug symbols, archives & large media
+*.exe
+*.msi
+*.dmg
+*.dll
+*.pdb
+*.zip
+*.mp4
+
+# Secrets, credentials, keys & local databases
+.env
+.env.*
+*.env
+*.env.*
+*.key
+*.pem
+*.db
+*.sqlite
+*.sqlite*
+
+# Python & OS temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
