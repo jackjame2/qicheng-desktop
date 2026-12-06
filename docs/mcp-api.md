@@ -1,7 +1,8 @@
 # Qicheng Desktop MCP, OpenAI & REST Integration Guide
 
 > **Managed Endpoint Base URL:** `https://app.getqicheng.com`  
-> **MCP Streamable HTTP Endpoint:** `https://app.getqicheng.com/mcp`  
+> **Desktop MCP Streamable HTTP Endpoint (12 tools):** `https://app.getqicheng.com/mcp`  
+> **Zero-Auth Open Hub MCP Endpoint (4 marketplace tools, 748+ items):** `https://getqicheng.com/mcp/hub`  
 > **MCP Server Discovery Card:** `https://getqicheng.com/.well-known/mcp/server-card.json`  
 > **Official Portal:** [https://getqicheng.com/en.html](https://getqicheng.com/en.html) · [中文专题](https://getqicheng.com/computer-use.html)
 
@@ -74,7 +75,9 @@ curl -sS -X POST https://app.getqicheng.com/mcp \
 
 ---
 
-## 3. Complete Reference of the 8 `qidi_*` MCP Tools
+## 3. Complete Reference of the 12 MCP Tools (8 Desktop `qidi_*` + 4 Open Hub `qidi_hub_*`)
+
+> In addition to the 8 desktop control tools below, **4 Open Hub tools** (`qidi_hub_search`, `qidi_hub_get`, `qidi_hub_publish`, `qidi_hub_unlock`) are exposed on BOTH `https://app.getqicheng.com/mcp` (authenticated) and `https://getqicheng.com/mcp/hub` (zero-auth public reads for searching & fetching all 748+ audited open-source Skills & MCP Connectors).
 
 Every message sent through MCP appears in your desktop chat stream clearly tagged with `[via <key_name>]`, and the person sitting at the computer can pause or stop execution at any time.
 

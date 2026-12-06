@@ -23,7 +23,7 @@
 
 > **Repository Scope (Clean 3-Repo Isolation):**
 > - **This repo (`jackjame2/qicheng-desktop`):** Official **Qicheng Desktop** product showcase, verifiable `v0.4.28` SHA-256 release manifests, Streamable HTTP MCP reference, security policy, and public issue tracker.
-> - **Unified Open Ecosystem (`[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)`):** Single zero-duplication repository for ALL 13 installable extensions (8 dual-format `SKILL.md` + `qidi-plugin.json` skills, 2 stdio MCP connectors, 2 themes, 1 SVG companion) powering the **[Interactive Skills Workbench](https://getqicheng.com/plugins.html)** and **[Visual Plugin Studio](https://getqicheng.com/studio.html)**.
+> - **Unified Open Ecosystem (`[jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)`):** Single zero-duplication repository for **220 MIT-licensed, 8/8 audited extensions** (`175` dual-format `SKILL.md` skills, `37` MCP connectors, `5` themes, `3` SVG companions) powering the live bilingual **[Open Skill & MCP Hub (748+ live items including synced Official MCP Registry)](https://getqicheng.com/plugins.html?lang=en)**, **[File-First Code & Package Studio](https://getqicheng.com/studio.html?lang=en)**, and zero-auth **`https://getqicheng.com/mcp/hub`**.
 > - **Private Core Engine:** The proprietary Pure-Rust desktop engine source code is maintained privately in a physically isolated repository.
 
 ---
@@ -36,7 +36,7 @@ Most Computer Use prototypes run inside disposable Linux Docker containers, heav
 
 - **OS-Native Capture & Input**: Windows Graphics Capture (`WGC`) + Win32 on Windows 10/11 x64; `ScreenCaptureKit` + `CoreGraphics` on macOS 13+ Universal2 (Apple Silicon & Intel).
 - **Multi-Monitor & Mixed-DPI Precision**: Handles negative virtual coordinates (e.g., secondary monitor to the left of primary), per-display DPI scaling (e.g., 150% + 100%), `NativeImageV1` 1:1 lossless visual capture, and `96×96` pixel pre-click verification.
-- **Bi-Directional Streamable HTTP MCP**: Exposes **8 real `qidi_*` tools** at `https://app.getqicheng.com/mcp` for Claude Code, Grok (xAI), Cursor, and OpenAI/REST clients — while giving the desktop agent **4 zero-Node.js pure-Rust built-in connectors** plus an open `schema: 1` plugin system.
+- **Bi-Directional Streamable HTTP MCP**: Exposes **12 Streamable HTTP MCP tools** (`8` desktop `qidi_*` + `4` Open Hub `qidi_hub_*`) at `https://app.getqicheng.com/mcp` plus a **zero-auth Open Hub MCP endpoint** at `https://getqicheng.com/mcp/hub` for Claude Code, Grok (xAI), Cursor, and OpenAI/REST clients — while giving the desktop agent **4 zero-Node.js pure-Rust built-in connectors** plus an open `schema: 1` plugin system.
 - **60-Second QR E2EE Mobile Supervision**: Scan an ephemeral 60-second QR code (with 6-digit anti-shoulder-surfing PIN) in WeChat or any mobile browser to open an end-to-end encrypted PWA with live `1280×800` desktop viewing, task dispatch, and a red emergency stop button — zero mobile app installation.
 - **Hardware Offline E-Stop**: Local kill switch always overrides cloud and MCP commands.
 - **Free to Start**: Free download directly from [getqicheng.com](https://getqicheng.com/en.html), free starter quota on new devices, zero upfront web payment, and zero forced monthly subscription.
@@ -49,9 +49,9 @@ All community skills, themes, companions, and external MCP connectors live exclu
 
 | Ecosystem Surface | Direct Link | Highlights |
 | :--- | :--- | :--- |
-| **Unified Open Ecosystem Repo** | **[github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** | Single source of truth for all 13 installable extensions (`skills/`, `connectors/`, `themes/`, `companions/`), unified `registry/catalog.json`, and automated CI validation. |
-| **Interactive Skills & Capabilities Workbench** | **[https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)** | Run live in-browser task calculators, compliance checkers, and template generators across all 8 dual-format skills, explore all 8 `qidi_*` MCP tools & 4 built-in Rust connectors, and export 1-click `.zip` bundles. |
-| **Visual Plugin & Skill Studio** | **[https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)** | Visually design **Themes** (18 allowlisted CSS vars), test **Companions** across all 9 WebView states, build **MCP Connectors** (with plaintext secret guardrail), author **Dual-Format Skills**, validate live, and export ready-to-install `.zip` folders. |
+| **Unified Open Ecosystem Repo** | **[github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** | Single MIT source of truth for **220 audited extensions** (`175` skills, `37` MCP connectors, `5` themes, `3` companions), unified `registry/catalog.json`, and automated CI firewall. |
+| **Open Skill & MCP Hub (ZH & EN)** | **[https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)** | **748+ live audited Skills & MCP Connectors** (220 MIT + Official MCP Registry), zero-login interactive parameter/env customizer, 8-client export, `.zip` download, 0% creator commission, and `¥36–¥3,600` open-source milestone rewards. |
+| **File-First Code & Package Studio** | **[https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)** | Multi-file package IDE (`SKILL.md` + `qidi-plugin.json` + up to 32 `extra_files`), folder / `.zip` / GitHub 1-click import, live 8/8 security firewall, CLI / MCP `qidi_hub_publish`, and 0% commission direct publishing. |
 
 See [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md) for the complete Qicheng Desktop `schema: 1` plugin architecture, sandbox guarantees, and submission links.
 
@@ -101,7 +101,11 @@ See [`docs/mcp-api.md`](docs/mcp-api.md) for the full MCP, OpenAI (`qidi-desktop
 
 ---
 
-## The 8 Real Streamable HTTP MCP Tools (`qidi_*`)
+## 12 Streamable HTTP MCP Tools (8 Desktop `qidi_*` + 4 Open Hub `qidi_hub_*`)
+
+> **Zero-Auth Open Hub MCP:** Connect any MCP client to `https://getqicheng.com/mcp/hub` (no API key needed for reads) to search and fetch all 748+ audited Skills & MCP Connectors via `qidi_hub_search`, `qidi_hub_get`, `qidi_hub_publish`, and `qidi_hub_unlock`. All 4 Hub tools are also exposed alongside the 8 desktop tools on `https://app.getqicheng.com/mcp`.
+
+### Desktop Computer Use Tools (`qidi_*`)
 
 | Tool | Permission | Behavior |
 | :--- | :--- | :--- |

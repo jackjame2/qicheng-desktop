@@ -23,7 +23,7 @@
 
 > **仓库边界说明（三库物理隔离、零重复）：**
 > - **本仓库（`jackjame2/qicheng-desktop`）：** **启程 Qicheng Desktop** 官方产品展示页、`v0.4.28` 官方 SHA-256 发布校验、Streamable HTTP MCP 技术参考、安全政策与公开问题反馈区。
-> - **统一开放生态仓库（[`jackjame2/open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills)）：** 全部 13 款开源扩展（8 个双格式业务技能、2 个 stdio MCP 连接器、2 套外观主题、1 款零外链 SVG 伙伴）的唯一托管仓库，直接驱动 **[开放技能与实战工作台](https://getqicheng.com/plugins.html)** 与 **[可视化插件制作工坊 Studio](https://getqicheng.com/studio.html)**。
+> - **统一开放生态仓库（[`jackjame2/open-desktop-skills`](https://github.com/jackjame2/open-desktop-skills)）：** 全量开源 **220 项经 8/8 安全审计的 MIT 资产**（`175` 双格式技能、`37` MCP 连接器、`5` 套主题、`3` 款零外链伙伴），直接驱动线上中英双语 **[开放 Skill & MCP 市场（含官方 MCP Registry 实时入库共 748+ 项）](https://getqicheng.com/plugins.html)**、**[代码与插件包工作台](https://getqicheng.com/studio.html)** 与免密钥 **`https://getqicheng.com/mcp/hub`**。
 > - **私有桌面核心引擎：** 纯 Rust 客户端与服务端源码在严格物理隔离的私有仓库独立维护。
 
 ---
@@ -49,9 +49,9 @@
 
 | 生态入口 | 直达地址 | 核心能力 |
 | :--- | :--- | :--- |
-| **统一开放生态仓库** | **[github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** | 唯一源码仓库，包含 13 款零改名可安装扩展（`skills/`、`connectors/`、`themes/`、`companions/`）、统一 `registry/catalog.json` 与自动 CI 门禁。 |
-| **开放技能与实战工作台** | **[https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)** | 浏览器内直接运行 8 大真实业务工具（财务三情景测算、违规词体检、14 天短视频排期等），浏览 8 个 `qidi_*` MCP 工具与 4 个内置 Rust 连接器，并一键导出 `.zip`。 |
-| **可视化插件制作工坊 Studio** | **[https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)** | 零代码可视化制作 **主题（18 色白名单）**、**悬浮伙伴（9 状态沙箱实测）**、**MCP 连接器（明文密钥拦截）** 与 **双格式技能**，实时校验并一键导出即装 `.zip` 包。 |
+| **统一开放生态仓库** | **[github.com/jackjame2/open-desktop-skills](https://github.com/jackjame2/open-desktop-skills)** | 全量开源 **220 项 MIT 资产**（`175` 技能、`37` 连接器、`5` 主题、`3` 伙伴）、统一 `registry/catalog.json` 与自动安全防火墙 CI。 |
+| **开放 Skill & MCP 市场（中英双语）** | **[https://getqicheng.com/plugins.html](https://getqicheng.com/plugins.html)** | **748+ 项全量 8/8 安全审计资产**（220 项 MIT + 官方 MCP Registry 实时入库），零登录在线填参定制与 8 端导出、0% 平台抽成、免费开源 `¥36–¥3,600` 阶梯激励与零竞价广告位。 |
+| **代码与插件包工作台（File-First）** | **[https://getqicheng.com/studio.html](https://getqicheng.com/studio.html)** | 真实多文件 IDE（`SKILL.md` + `qidi-plugin.json` + 最多 32 个附加文件），支持文件夹/`.zip`/GitHub 一键导入、实时 8/8 审计、CLI/MCP 推送与 0% 抽成直传上架。 |
 
 详细协议架构、安全沙箱机制与 PR 提交流程请查阅 [`docs/PLUGIN_DEVELOPMENT.md`](docs/PLUGIN_DEVELOPMENT.md)。
 
@@ -89,7 +89,11 @@ claude mcp add --scope user --transport http qicheng https://app.getqicheng.com/
 
 ---
 
-## 8 个标准 Streamable HTTP MCP 工具（`qidi_*`）
+## 12 个标准 Streamable HTTP MCP 工具（8 个桌面控机 `qidi_*` + 4 个开放市场 `qidi_hub_*`）
+
+> **免密钥开放市场端点：** 任意 MCP 客户端可直接接入 `https://getqicheng.com/mcp/hub`（公开只读零密钥），调用 `qidi_hub_search`、`qidi_hub_get`、`qidi_hub_publish`、`qidi_hub_unlock` 检索与拉取全部 748+ 项审计资产；这 4 个工具也已同步集成在 `https://app.getqicheng.com/mcp`。
+
+### 8 个桌面控机工具（`qidi_*`）
 
 | 工具名 | 权限要求 | 核心能力 |
 | :--- | :--- | :--- |

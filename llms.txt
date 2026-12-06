@@ -6,8 +6,8 @@
 
 - [English Overview & Direct Downloads](https://getqicheng.com/en.html): Pure-Rust Computer Use architecture, 1-line Claude Code & Grok MCP setup, verified Windows/macOS downloads, and honest boundaries.
 - [Chinese Homepage (官网首页)](https://getqicheng.com/): Direct Windows x64 (`.exe` / `.msi` / `.zip`) and macOS Universal2 (`.dmg` / `.app.zip`) downloads with SHA-256 verification manifests and real capability showcases.
-- [Interactive Skills & Capabilities Workbench (开放技能与实战工作台)](https://getqicheng.com/plugins.html): Browser-native interactive workbench covering all 8 dual-format desktop skills, 8 `qidi_*` HTTP MCP tools, 4 built-in Rust connectors, 2 stdio connectors, 2 themes, and 1 SVG companion with 1-click `.zip` export.
-- [Visual Plugin & Skill Studio (可视化插件制作工坊)](https://getqicheng.com/studio.html): No-code visual Theme Studio, 9-state Companion Sandbox, MCP Connector Wizard (with plaintext secret guardrail), and Dual-Format Skill Builder & Validator exporting ready-to-install `.zip` bundles.
+- [Interactive Skills & Capabilities Workbench (开放技能与实战工作台)](https://getqicheng.com/plugins.html): Browser-native interactive workbench covering 748+ live 8/8-audited Skills & MCP Connectors (220 MIT open-source + synced Official MCP Registry), 12 Streamable HTTP MCP tools, zero-auth `https://getqicheng.com/mcp/hub`, 0% commission trading, and ¥36–¥3,600 open-source creator rewards with 1-click `.zip` export.
+- [Visual Plugin & Skill Studio (可视化插件制作工坊)](https://getqicheng.com/studio.html): File-First Multi-File Code & Package Studio supporting local folder/`.zip`/GitHub import, up to 32 `extra_files`, live 8/8 firewall audit, CLI/MCP `qidi_hub_publish`, and 0% commission direct cloud publishing.
 - [Everyday Zero-Code Office Automation (AI 自动办公)](https://getqicheng.com/ai-automation.html): Plain-language file organization, webpage summarization, spreadsheet work, coding & live browser verification, and floating desktop companion.
 - [Mobile QR E2EE Remote Control (手机扫码远程控机)](https://getqicheng.com/remote-control.html): 60-second ephemeral QR + 6-digit anti-shoulder-surfing code opening an end-to-end encrypted PWA (`1280×800` live view, task dispatch, red E-Stop, sleep/wake auto-reconnect, zero mobile app install).
 - [SMB Lightweight RPA Alternative (企业轻量办公自动化)](https://getqicheng.com/enterprise-rpa.html): Zero-hardware automation on existing office PCs, read-only customer audits, local CSV registries, and BYOK/private deployment guidance.
@@ -16,7 +16,7 @@
 ## Public GitHub Repositories & Documentation (Zero-Duplication Split)
 
 - [Qicheng Desktop Showcase & Issue Tracker (`jackjame2/qicheng-desktop`)](https://github.com/jackjame2/qicheng-desktop): Official product showcase (EN & ZH), verifiable v0.4.28 SHA-256 release manifests, MCP integration docs, security policy, and public issue tracker.
-- [Unified Open Ecosystem (`jackjame2/open-desktop-skills`)](https://github.com/jackjame2/open-desktop-skills): Single open-source repository hosting all 13 installable extensions (8 dual-format `SKILL.md` + `qidi-plugin.json` skills, 2 stdio MCP connectors, 2 declarative themes, 1 self-contained SVG companion) and the unified `registry/catalog.json` index.
+- [Unified Open Ecosystem (`jackjame2/open-desktop-skills`)](https://github.com/jackjame2/open-desktop-skills): Single open-source repository hosting all 220 MIT-licensed, 8/8 audited extensions (`175` dual-format skills, `37` MCP connectors, `5` themes, `3` zero-CDN SVG companions) and the unified `registry/catalog.json` index.
 - [MCP, OpenAI & REST Integration Guide](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/mcp-api.md): Exact specifications for `https://app.getqicheng.com/mcp`, all 8 `qidi_*` tools, OpenAI `qidi-desktop`, and REST/SSE endpoints.
 - [Plugin Architecture & Runtime Reference (`schema: 1`)](https://github.com/jackjame2/qicheng-desktop/blob/main/docs/PLUGIN_DEVELOPMENT.md): Local `qidi-plugin.json` specification (`menu`, `theme`, `companion`, `connector`), sandbox guarantees, and submission instructions for `open-desktop-skills` and Qicheng Studio.
 - [Security Policy](https://github.com/jackjame2/qicheng-desktop/blob/main/SECURITY.md): Hardware E-Stop (`Ctrl+Alt+Pause` / `Ctrl+Alt+End` on Windows; `Ctrl+Option+Escape` / Menu Bar Stop on macOS), `96×96` pre-click verification, Windows DPAPI local encryption, zero cloud screenshot retention, and private vulnerability reporting.
@@ -24,7 +24,7 @@
 
 ## Managed MCP & Discovery Endpoints
 
-- [Streamable HTTP MCP Endpoint](https://app.getqicheng.com/mcp): Opt-in bi-directional MCP server (`2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`) exposing `qidi_run_task`, `qidi_get_task`, `qidi_status`, `qidi_list_devices`, `qidi_pause`, `qidi_resume`, `qidi_screenshot`, and `qidi_stop_task`.
+- [Streamable HTTP MCP Endpoint](https://app.getqicheng.com/mcp): Opt-in bi-directional MCP server (`2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`) exposing 12 tools (`qidi_run_task`, `qidi_get_task`, `qidi_status`, `qidi_list_devices`, `qidi_pause`, `qidi_resume`, `qidi_screenshot`, `qidi_stop_task`, plus `qidi_hub_search`, `qidi_hub_get`, `qidi_hub_publish`, `qidi_hub_unlock`), paired with the zero-auth Open Hub MCP endpoint at `https://getqicheng.com/mcp/hub`.
 - [MCP Server Discovery Card](https://getqicheng.com/.well-known/mcp/server-card.json): Machine-readable server metadata for MCP clients and registries.
 - [Full Site Knowledge Base](https://getqicheng.com/llms-full.txt): Detailed product specifications and FAQs.
 
